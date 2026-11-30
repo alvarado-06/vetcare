@@ -34,7 +34,8 @@ public class EstadoBaseDatosService {
             DatabaseMetaData md = c.getMetaData();
             datos.put("Motor", md.getDatabaseProductName() + " " + md.getDatabaseProductVersion());
             datos.put("Controlador JDBC", md.getDriverName() + " " + md.getDriverVersion());
-            datos.put("URL de conexión", md.getURL());
+            String url = md.getURL();
+            datos.put("URL de conexión", url.contains("?") ? url.substring(0, url.indexOf('?')) : url);
             datos.put("Usuario de la base de datos", md.getUserName());
             datos.put("Base de datos en uso", c.getCatalog());
         }

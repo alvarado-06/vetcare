@@ -49,6 +49,16 @@ class SeguridadTest {
     }
 
     @Test
+    @WithMockUser(roles = "RECEPCIONISTA")
+    @DisplayName("Un POST sin token CSRF con sesión iniciada muestra la página 403")
+    void postSinCsrfMuestra403() throws Exception {
+        mvc.perform(post("/propietarios/guardar")).andExpect(status().isForbidden());
+        // Spring reenvía la petición rechazada a /acceso-denegado conservando el método POST
+        mvc.perform(post("/acceso-denegado").with(csrf())).andExpect(status().isForbidden())
+                .andExpect(view().name("error/403"));
+    }
+
+    @Test
     @WithMockUser(roles = "VETERINARIO")
     @DisplayName("Un veterinario no puede entrar a la administración de usuarios (403)")
     void veterinarioNoAdministraUsuarios() throws Exception {

@@ -7,6 +7,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /** Inicio de sesión, panel principal y página de acceso denegado. */
 @Controller
@@ -34,7 +35,8 @@ public class InicioController {
         return "panel";
     }
 
-    @GetMapping("/acceso-denegado")
+    /** Acepta cualquier método: un POST rechazado (por ejemplo, sin token CSRF) también se reenvía aquí. */
+    @RequestMapping("/acceso-denegado")
     public String accesoDenegado(HttpServletResponse response) {
         response.setStatus(HttpServletResponse.SC_FORBIDDEN);
         return "error/403";
