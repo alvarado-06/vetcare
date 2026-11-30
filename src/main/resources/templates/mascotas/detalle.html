@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(|Expediente de ${mascota.nombre}|)}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('mascotas')}"></nav>
+  <main class="principal">
+    <div class="migas"><a th:href="@{/mascotas}">Mascotas</a> / Expediente</div>
+    <div class="titulo-acciones">
+      <div>
+        <h1 th:text="|Expediente de ${mascota.nombre}|">Expediente</h1>
+        <p class="sub" th:text="|${mascota.especie.nombre} · ${mascota.raza.nombre} · ${mascota.sexoTexto}|">Perro</p>
+      </div>
+      <a sec:authorize="hasAnyRole('ADMINISTRADOR','RECEPCIONISTA')" th:if="${mascota.activo}" class="btn btn-principal"
+         th:href="@{/citas/nueva(mascota=${mascota.id})}">+ Agendar cita</a>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <section class="tarjeta">
+      <dl class="ficha">
+        <div><dt>Propietario</dt><dd><a th:href="@{/propietarios/{id}(id=${mascota.propietario.id})}" th:text="${mascota.propietario.nombreCompleto}">Dueño</a></dd></div>
+        <div><dt>Teléfono del propietario</dt><dd th:text="${mascota.propietario.telefono}">-</dd></div>
+        <div><dt>Edad</dt><dd th:text="${mascota.edadTexto}">-</dd></div>
+        <div><dt>Último peso</dt><dd th:text="|${mascota.pesoKg} kg|">-</dd></div>
+        <div><dt>Color</dt><dd th:text="${mascota.color}">-</dd></div>
+        <div><dt>Estado</dt><dd><span th:class="${mascota.activo} ? 'activo-si' : 'activo-no'" th:text="${mascota.activo} ? 'Activa' : 'Inactiva'">Activa</span></dd></div>
+      </dl>
+    </section>
+
+    <!-- RF-16: historial clínico en orden cronológico -->
+    <h2>Historial clínico</h2>
+    <section class="tarjeta">
+      <ol class="linea-tiempo" th:unless="${#lists.isEmpty(historial)}">
+        <li th:each="a : ${historial}">
+          <div class="meta" th:text="|${#temporals.format(a.cita.fechaHoraInicio, 'dd/MM/yyyy HH:mm')} · ${a.cita.servicio.nombre} · ${a.cita.veterinario.nombreCompleto}|">fecha</div>
+          <div><strong>Diagnóstico:</strong> <span th:text="${a.diagnostico}">-</span></div>
+          <div th:if="${a.tratamiento}"><strong>Tratamiento:</strong> <span th:text="${a.tratamiento}">-</span></div>
+          <div class="meta" th:text="|Peso ${a.pesoKg} kg · Temperatura ${a.temperaturaC} °C|">signos</div>
+          <div th:if="${a.observaciones}" class="meta" th:text="${a.observaciones}">obs</div>
+          <div th:if="${a.fechaProximoControl}" class="meta" th:text="|Próximo control: ${#temporals.format(a.fechaProximoControl, 'dd/MM/yyyy')}|">control</div>
+        </li>
+      </ol>
+      <p class="vacio" th:if="${#lists.isEmpty(historial)}">La mascota todavía no tiene atenciones registradas.</p>
+    </section>
+
+    <h2>Citas</h2>
+    <div class="tabla-envoltura">
+      <table>
+        <thead><tr><th>Fecha y hora</th><th>Servicio</th><th>Veterinario</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+          <tr th:each="c : ${citas}">
+            <td th:text="${#temporals.format(c.fechaHoraInicio, 'dd/MM/yyyy HH:mm')}">fecha</td>
+            <td th:text="${c.servicio.nombre}">Servicio</td>
+            <td th:text="${c.veterinario.nombreCompleto}">Vet</td>
+            <td><span th:replace="~{fragments/layout :: estado(${c.estado})}"></span></td>
+            <td><a class="btn btn-secundario btn-chico" th:href="@{/citas/{id}(id=${c.id})}"
+                   th:if="${usuarioActual.idVeterinario == null or usuarioActual.idVeterinario == c.veterinario.id}">Ver</a></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(citas)}"><td colspan="5" class="vacio">Sin citas registradas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

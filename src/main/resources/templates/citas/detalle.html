@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(|Cita ${cita.id}|)}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('citas')}"></nav>
+  <main class="principal">
+    <div class="migas"><a th:href="@{/citas(fecha=${cita.fechaHoraInicio.toLocalDate()})}">Agenda</a> / Cita</div>
+    <div class="titulo-acciones">
+      <div>
+        <h1 th:text="|Cita de ${cita.mascota.nombre}|">Cita</h1>
+        <p class="sub" th:text="|${#temporals.format(cita.fechaHoraInicio, 'EEEE d ''de'' MMMM, HH:mm')} a ${#temporals.format(cita.fechaHoraFin, 'HH:mm')}|">fecha</p>
+      </div>
+      <span th:replace="~{fragments/layout :: estado(${cita.estado})}"></span>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <section class="tarjeta">
+      <dl class="ficha">
+        <div><dt>Mascota</dt><dd><a th:href="@{/mascotas/{id}(id=${cita.mascota.id})}" th:text="|${cita.mascota.nombre} (${cita.mascota.especie.nombre})|">Max</a></dd></div>
+        <div><dt>Propietario</dt><dd th:text="|${cita.mascota.propietario.nombreCompleto} · ${cita.mascota.propietario.telefono}|">Dueño</dd></div>
+        <div><dt>Veterinario</dt><dd th:text="${cita.veterinario.nombreCompleto}">Vet</dd></div>
+        <div><dt>Servicio</dt><dd th:text="|${cita.servicio.nombre} (${cita.servicio.duracionMinutos} min)|">Servicio</dd></div>
+        <div><dt>Reprogramaciones</dt><dd th:text="|${cita.reprogramaciones} de 2|">0</dd></div>
+        <div><dt>Agendada por</dt><dd th:text="${cita.usuarioRegistro.nombreCompleto}">Usuario</dd></div>
+        <div style="grid-column:1/-1"><dt>Motivo</dt><dd th:text="${cita.motivo}">Motivo</dd></div>
+        <div style="grid-column:1/-1" th:if="${cita.motivoCancelacion}"><dt>Motivo de cancelación</dt><dd th:text="${cita.motivoCancelacion}">-</dd></div>
+      </dl>
+    </section>
+
+    <div class="alerta alerta-aviso" role="note" th:unless="${cita.estado.esFinal()}">
+      <span class="icono" aria-hidden="true">!</span>
+      <span>Las acciones de confirmar, reprogramar, cancelar, registrar inasistencia e iniciar la atención (Tabla 8) se implementan en el Proyecto 3.</span>
+    </div>
+
+    <section class="tarjeta" th:if="${atencion != null}">
+      <h2 style="margin-top:0">Atención registrada</h2>
+      <dl class="ficha">
+        <div style="grid-column:1/-1"><dt>Diagnóstico</dt><dd th:text="${atencion.diagnostico}">-</dd></div>
+        <div style="grid-column:1/-1" th:if="${atencion.tratamiento}"><dt>Tratamiento</dt><dd th:text="${atencion.tratamiento}">-</dd></div>
+        <div><dt>Peso</dt><dd th:text="|${atencion.pesoKg} kg|">-</dd></div>
+        <div><dt>Temperatura</dt><dd th:text="|${atencion.temperaturaC} °C|">-</dd></div>
+        <div th:if="${atencion.fechaProximoControl}"><dt>Próximo control</dt><dd th:text="${#temporals.format(atencion.fechaProximoControl, 'dd/MM/yyyy')}">-</dd></div>
+      </dl>
+    </section>
+
+    <!-- RF-17: bitácora de cambios de estado -->
+    <h2>Bitácora de estados</h2>
+    <section class="tarjeta">
+      <ol class="linea-tiempo">
+        <li th:each="h : ${bitacora}">
+          <div>
+            <span th:if="${h.estadoAnterior != null}"><span th:replace="~{fragments/layout :: estado(${h.estadoAnterior})}"></span> →</span>
+            <span th:replace="~{fragments/layout :: estado(${h.estadoNuevo})}"></span>
+          </div>
+          <div th:text="${h.comentario}">Comentario</div>
+          <div class="meta" th:text="|${#temporals.format(h.fechaHora, 'dd/MM/yyyy HH:mm')} · ${h.usuario.nombreCompleto}|">meta</div>
+        </li>
+      </ol>
+    </section>
+  </main>
+</div>
+</body>
+</html>

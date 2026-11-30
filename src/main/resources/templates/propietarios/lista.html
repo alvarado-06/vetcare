@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Propietarios')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('propietarios')}"></nav>
+  <main class="principal">
+    <div class="titulo-acciones">
+      <div><h1>Propietarios</h1><p class="sub">Clientes de la clínica y sus datos de contacto.</p></div>
+      <a sec:authorize="hasAnyRole('ADMINISTRADOR','RECEPCIONISTA')" class="btn btn-principal" th:href="@{/propietarios/nuevo}">+ Nuevo propietario</a>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <form class="filtros" method="get" th:action="@{/propietarios}" role="search">
+      <div class="campo">
+        <label for="q">Buscar por identificación o nombre</label>
+        <input type="search" id="q" name="q" th:value="${q}" placeholder="Ej.: 1123 o Solano">
+      </div>
+      <div class="campo" style="min-width:auto">
+        <label><input type="checkbox" name="soloActivos" value="true" th:checked="${soloActivos}" style="width:auto"> Solo activos</label>
+      </div>
+      <button class="btn btn-secundario" type="submit">Buscar</button>
+      <a class="btn btn-secundario" th:href="@{/propietarios}" th:if="${q != '' or soloActivos}">Limpiar</a>
+    </form>
+
+    <div class="tabla-envoltura">
+      <table>
+        <thead><tr><th>Identificación</th><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr></thead>
+        <tbody>
+          <tr th:each="p : ${pagina.content}" th:classappend="${!p.activo} ? 'inactivo'">
+            <td th:text="${p.identificacion}">112340567</td>
+            <td th:text="${p.nombreCompleto}">Nombre</td>
+            <td th:text="${p.telefono}">88112233</td>
+            <td th:text="${p.correo}">correo</td>
+            <td><span th:class="${p.activo} ? 'activo-si' : 'activo-no'" th:text="${p.activo} ? 'Activo' : 'Inactivo'">Activo</span></td>
+            <td><a class="btn btn-secundario btn-chico" th:href="@{/propietarios/{id}(id=${p.id})}">Ver</a></td>
+          </tr>
+          <tr th:if="${pagina.empty}"><td colspan="6" class="vacio">No se encontraron propietarios con ese filtro.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div th:replace="~{fragments/layout :: paginacion(${pagina}, |/propietarios?q=${#uris.escapeQueryParam(q)}&soloActivos=${soloActivos}|)}"></div>
+  </main>
+</div>
+</body>
+</html>

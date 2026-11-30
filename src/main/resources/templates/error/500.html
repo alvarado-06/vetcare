@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body>
+<main class="pagina-error">
+  <div class="caja-error">
+    <div class="codigo">!</div>
+    <h1>Algo salió mal</h1>
+    <p th:text="${detalle != null} ? ${detalle} : 'Ocurrió un problema inesperado. Intente de nuevo en unos minutos.'">Error.</p>
+    <a class="btn btn-principal" th:href="@{/panel}">Volver al panel</a>
+  </div>
+</main>
+</body>
+</html>

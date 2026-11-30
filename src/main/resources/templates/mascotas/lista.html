@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mascotas')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('mascotas')}"></nav>
+  <main class="principal">
+    <h1>Mascotas</h1>
+    <p class="sub">Pacientes de la clínica. Abra el expediente para ver su historial clínico.</p>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <form class="filtros" method="get" th:action="@{/mascotas}" role="search">
+      <div class="campo">
+        <label for="q">Nombre de la mascota o del propietario</label>
+        <input type="search" id="q" name="q" th:value="${q}" placeholder="Ej.: Max o Keller">
+      </div>
+      <div class="campo">
+        <label for="especie">Especie</label>
+        <select id="especie" name="especie">
+          <option value="">Todas</option>
+          <option th:each="e : ${especies}" th:value="${e.id}" th:text="${e.nombre}" th:selected="${e.id == especie}">Perro</option>
+        </select>
+      </div>
+      <button class="btn btn-secundario" type="submit">Buscar</button>
+      <a class="btn btn-secundario" th:href="@{/mascotas}" th:if="${q != '' or especie != null}">Limpiar</a>
+    </form>
+
+    <div class="tabla-envoltura">
+      <table>
+        <thead><tr><th>Nombre</th><th>Especie y raza</th><th>Sexo</th><th>Edad</th><th>Peso</th><th>Propietario</th><th></th></tr></thead>
+        <tbody>
+          <tr th:each="m : ${pagina.content}" th:classappend="${!m.activo} ? 'inactivo'">
+            <td th:text="${m.nombre}">Max</td>
+            <td th:text="|${m.especie.nombre} · ${m.raza.nombre}|">Perro</td>
+            <td th:text="${m.sexoTexto}">Macho</td>
+            <td th:text="${m.edadTexto}">3 años</td>
+            <td th:text="|${m.pesoKg} kg|">10 kg</td>
+            <td><a th:href="@{/propietarios/{id}(id=${m.propietario.id})}" th:text="${m.propietario.nombreCompleto}">Dueño</a></td>
+            <td><a class="btn btn-secundario btn-chico" th:href="@{/mascotas/{id}(id=${m.id})}">Expediente</a></td>
+          </tr>
+          <tr th:if="${pagina.empty}"><td colspan="7" class="vacio">No se encontraron mascotas con ese filtro.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div th:replace="~{fragments/layout :: paginacion(${pagina}, |/mascotas?q=${#uris.escapeQueryParam(q)}&especie=${especie != null ? especie : ''}|)}"></div>
+  </main>
+</div>
+</body>
+</html>

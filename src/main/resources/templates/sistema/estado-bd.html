@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Estado de la base de datos')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('sistema')}"></nav>
+  <main class="principal">
+    <h1>Estado de la base de datos</h1>
+    <p class="sub">Comprobación de la conexión entre VetCare y MySQL. Los datos se consultan en este momento.</p>
+    <div class="alerta alerta-exito" role="status"><span class="icono" aria-hidden="true">✓</span><span>Conexión establecida correctamente.</span></div>
+
+    <section class="tarjeta">
+      <h2 style="margin-top:0">Conexión</h2>
+      <dl class="ficha">
+        <div th:each="d : ${conexion}"><dt th:text="${d.key}">Clave</dt><dd th:text="${d.value}">Valor</dd></div>
+      </dl>
+    </section>
+
+    <h2>Registros por tabla</h2>
+    <div class="tabla-envoltura">
+      <table>
+        <thead><tr><th>Tabla</th><th>Registros</th></tr></thead>
+        <tbody>
+          <tr th:each="t : ${tablas}"><td th:text="${t.key}">tabla</td><td th:text="${t.value}">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

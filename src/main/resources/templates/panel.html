@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Panel principal')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('panel')}"></nav>
+  <main class="principal">
+    <div class="titulo-acciones">
+      <div>
+        <h1 th:text="|Hola, ${usuarioActual.nombreCompleto}|">Hola</h1>
+        <p class="sub" th:text="${#temporals.format(#temporals.createNow(), 'EEEE d ''de'' MMMM ''de'' yyyy')}">fecha</p>
+      </div>
+      <a sec:authorize="hasAnyRole('ADMINISTRADOR','RECEPCIONISTA')" class="btn btn-principal" th:href="@{/citas/nueva}">+ Agendar cita</a>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <!-- Indicadores (RF-18). El administrador ve el panel completo; los demás, el resumen del día (Tabla 11). -->
+    <section class="indicadores" aria-label="Indicadores">
+      <div class="indicador">
+        <div class="valor" th:text="${ind.totalCitasHoy}">0</div>
+        <div class="etiqueta" sec:authorize="hasRole('VETERINARIO')">Mis citas de hoy</div>
+        <div class="etiqueta" sec:authorize="!hasRole('VETERINARIO')">Citas de hoy</div>
+      </div>
+      <div class="indicador" th:if="${ind.atencionesMes != null}">
+        <div class="valor" th:text="${ind.atencionesMes}">0</div>
+        <div class="etiqueta">Atenciones del mes</div>
+      </div>
+      <div class="indicador" th:if="${ind.mascotasActivas != null}">
+        <div class="valor" th:text="${ind.mascotasActivas}">0</div>
+        <div class="etiqueta">Mascotas activas</div>
+      </div>
+      <div class="indicador" th:if="${ind.propietariosActivos != null}">
+        <div class="valor" th:text="${ind.propietariosActivos}">0</div>
+        <div class="etiqueta">Propietarios activos</div>
+      </div>
+      <div class="indicador" th:if="${ind.porcentajeInasistencia != null}">
+        <div class="valor" th:text="|${ind.porcentajeInasistencia} %|">0 %</div>
+        <div class="etiqueta">Inasistencia histórica</div>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="t-estados">
+      <h2 id="t-estados" style="margin-top:0">Citas de hoy por estado</h2>
+      <div class="estados-dia">
+        <span class="chip" th:each="e : ${ind.citasHoyPorEstado}">
+          <b th:text="${e.value}">0</b><span th:replace="~{fragments/layout :: estado(${e.key})}"></span>
+        </span>
+      </div>
+    </section>
+
+    <div th:class="${ind.serviciosMasSolicitados != null} ? 'dos-columnas' : ''">
+      <section class="tarjeta" aria-labelledby="t-hoy">
+        <h2 id="t-hoy" style="margin-top:0">Agenda de hoy</h2>
+        <div class="tabla-envoltura">
+          <table>
+            <thead><tr><th>Hora</th><th>Mascota</th><th sec:authorize="!hasRole('VETERINARIO')">Veterinario</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr th:each="c : ${ind.citasDeHoy}">
+                <td><a th:href="@{/citas/{id}(id=${c.id})}" th:text="${#temporals.format(c.fechaHoraInicio, 'HH:mm')}">08:00</a></td>
+                <td th:text="|${c.mascota.nombre} (${c.servicio.nombre})|">Max</td>
+                <td sec:authorize="!hasRole('VETERINARIO')" th:text="${c.veterinario.nombreCompleto}">Vet</td>
+                <td><span th:replace="~{fragments/layout :: estado(${c.estado})}"></span></td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(ind.citasDeHoy)}"><td colspan="4" class="vacio">No hay citas para hoy.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tarjeta" th:if="${ind.serviciosMasSolicitados != null}" aria-labelledby="t-servicios">
+        <h2 id="t-servicios" style="margin-top:0">Cinco servicios más solicitados</h2>
+        <div class="barra-fila" th:each="s : ${ind.serviciosMasSolicitados}">
+          <span th:text="${s.servicio}">Servicio</span>
+          <span class="barra" role="img" th:attr="aria-label=|${s.servicio}: ${s.cantidad} citas|"><span th:style="|width: ${s.porcentajeBarra}%|"></span></span>
+          <b th:text="${s.cantidad}">0</b>
+        </div>
+        <p class="ayuda">Cuenta todas las citas no canceladas.</p>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

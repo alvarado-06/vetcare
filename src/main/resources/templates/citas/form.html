@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agendar cita')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('nueva-cita')}"></nav>
+  <main class="principal">
+    <div class="migas"><a th:href="@{/citas}">Agenda</a> / Agendar cita</div>
+    <h1>Agendar cita</h1>
+    <p class="sub">Horario de atención: lunes a sábado, de 8:00 a 17:00. Los campos con <span class="req">*</span> son obligatorios.</p>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <!-- RF-08: el servidor valida RN-01 a RN-05 antes de guardar -->
+    <form class="tarjeta" th:action="@{/citas/nueva}" th:object="${form}" method="post" novalidate>
+      <div class="formulario">
+        <div class="campo ancho" th:classappend="${#fields.hasErrors('idMascota')} ? 'con-error'">
+          <label for="idMascota">Mascota <span class="req">*</span></label>
+          <select th:field="*{idMascota}" th:attr="aria-invalid=${#fields.hasErrors('idMascota')}">
+            <option value="">Seleccione…</option>
+            <option th:each="m : ${mascotas}" th:value="${m.id}"
+                    th:text="|${m.nombre} (${m.especie.nombre}) · ${m.propietario.nombreCompleto}|">Max</option>
+          </select>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('idMascota')}" th:errors="*{idMascota}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('idVeterinario')} ? 'con-error'">
+          <label for="idVeterinario">Veterinario <span class="req">*</span></label>
+          <select th:field="*{idVeterinario}" th:attr="aria-invalid=${#fields.hasErrors('idVeterinario')}">
+            <option value="">Seleccione…</option>
+            <option th:each="v : ${veterinarios}" th:value="${v.id}" th:text="|${v.nombreCompleto} · ${v.especialidad}|">Vet</option>
+          </select>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('idVeterinario')}" th:errors="*{idVeterinario}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('idServicio')} ? 'con-error'">
+          <label for="idServicio">Servicio <span class="req">*</span></label>
+          <select th:field="*{idServicio}" th:attr="aria-invalid=${#fields.hasErrors('idServicio')}">
+            <option value="">Seleccione…</option>
+            <option th:each="s : ${servicios}" th:value="${s.id}" th:text="|${s.nombre} (${s.duracionMinutos} min)|">Servicio</option>
+          </select>
+          <span class="ayuda">Solo se muestran los servicios activos.</span>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('idServicio')}" th:errors="*{idServicio}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('fecha')} ? 'con-error'">
+          <label for="fecha">Fecha <span class="req">*</span></label>
+          <input type="date" th:field="*{fecha}" th:attr="aria-invalid=${#fields.hasErrors('fecha')}">
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('hora')} ? 'con-error'">
+          <label for="hora">Hora de inicio <span class="req">*</span></label>
+          <select th:field="*{hora}" th:attr="aria-invalid=${#fields.hasErrors('hora')}">
+            <option value="">Seleccione…</option>
+            <option th:each="h : ${horas}" th:value="${#temporals.format(h, 'HH:mm')}" th:text="${#temporals.format(h, 'HH:mm')}">08:00</option>
+          </select>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('hora')}" th:errors="*{hora}">Error</span>
+        </div>
+        <div class="campo ancho" th:classappend="${#fields.hasErrors('motivo')} ? 'con-error'">
+          <label for="motivo">Motivo de la consulta <span class="req">*</span></label>
+          <textarea th:field="*{motivo}" maxlength="200" th:attr="aria-invalid=${#fields.hasErrors('motivo')}"></textarea>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('motivo')}" th:errors="*{motivo}">Error</span>
+        </div>
+      </div>
+      <div class="acciones">
+        <button type="submit" class="btn btn-principal">Agendar cita</button>
+        <a class="btn btn-secundario" th:href="@{/citas}">Cancelar</a>
+      </div>
+    </form>
+  </main>
+</div>
+</body>
+</html>

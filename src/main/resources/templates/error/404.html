@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('No encontrado')}"></head>
+<body>
+<main class="pagina-error">
+  <div class="caja-error">
+    <div class="codigo">404</div>
+    <h1>No encontramos lo que busca</h1>
+    <p th:text="${detalle != null} ? ${detalle} : 'La página o el registro solicitado no existe.'">La página no existe.</p>
+    <a class="btn btn-principal" th:href="@{/panel}">Volver al panel</a>
+  </div>
+</main>
+</body>
+</html>

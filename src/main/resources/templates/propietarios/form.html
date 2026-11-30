@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${form.id == null} ? 'Nuevo propietario' : 'Editar propietario')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('propietarios')}"></nav>
+  <main class="principal">
+    <div class="migas"><a th:href="@{/propietarios}">Propietarios</a> / <span th:text="${form.id == null} ? 'Nuevo' : 'Editar'">Nuevo</span></div>
+    <h1 th:text="${form.id == null} ? 'Nuevo propietario' : 'Editar propietario'">Nuevo propietario</h1>
+    <p class="sub">Los campos con <span class="req">*</span> son obligatorios.</p>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <!-- RF-19: cada error aparece junto a su campo y se conserva lo digitado -->
+    <form class="tarjeta" th:action="@{/propietarios/guardar}" th:object="${form}" method="post" novalidate>
+      <input type="hidden" th:field="*{id}">
+      <div class="formulario">
+        <div class="campo" th:classappend="${#fields.hasErrors('identificacion')} ? 'con-error'">
+          <label for="identificacion">Identificación <span class="req">*</span></label>
+          <input type="text" th:field="*{identificacion}" inputmode="numeric" maxlength="12"
+                 th:attr="aria-invalid=${#fields.hasErrors('identificacion')}" aria-describedby="ayuda-identificacion">
+          <span class="ayuda" id="ayuda-identificacion">De 9 a 12 dígitos, sin guiones.</span>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('identificacion')}" th:errors="*{identificacion}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('telefono')} ? 'con-error'">
+          <label for="telefono">Teléfono <span class="req">*</span></label>
+          <input type="tel" th:field="*{telefono}" inputmode="numeric" maxlength="8" th:attr="aria-invalid=${#fields.hasErrors('telefono')}">
+          <span class="ayuda">8 dígitos, sin guiones.</span>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('nombre')} ? 'con-error'">
+          <label for="nombre">Nombre <span class="req">*</span></label>
+          <input type="text" th:field="*{nombre}" maxlength="60" th:attr="aria-invalid=${#fields.hasErrors('nombre')}">
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('apellidos')} ? 'con-error'">
+          <label for="apellidos">Apellidos <span class="req">*</span></label>
+          <input type="text" th:field="*{apellidos}" maxlength="80" th:attr="aria-invalid=${#fields.hasErrors('apellidos')}">
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('apellidos')}" th:errors="*{apellidos}">Error</span>
+        </div>
+        <div class="campo ancho" th:classappend="${#fields.hasErrors('correo')} ? 'con-error'">
+          <label for="correo">Correo <span class="req">*</span></label>
+          <input type="email" th:field="*{correo}" maxlength="120" th:attr="aria-invalid=${#fields.hasErrors('correo')}">
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}">Error</span>
+        </div>
+        <div class="campo ancho" th:classappend="${#fields.hasErrors('direccion')} ? 'con-error'">
+          <label for="direccion">Dirección <span class="req">*</span></label>
+          <textarea th:field="*{direccion}" maxlength="200" th:attr="aria-invalid=${#fields.hasErrors('direccion')}"></textarea>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('direccion')}" th:errors="*{direccion}">Error</span>
+        </div>
+      </div>
+      <div class="acciones">
+        <button type="submit" class="btn btn-principal">Guardar propietario</button>
+        <a class="btn btn-secundario" th:href="${form.id == null} ? @{/propietarios} : @{/propietarios/{id}(id=${form.id})}">Cancelar</a>
+      </div>
+    </form>
+  </main>
+</div>
+</body>
+</html>

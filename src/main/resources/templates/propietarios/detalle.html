@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(${propietario.nombreCompleto})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('propietarios')}"></nav>
+  <main class="principal">
+    <div class="migas"><a th:href="@{/propietarios}">Propietarios</a> / Detalle</div>
+    <div class="titulo-acciones">
+      <div>
+        <h1 th:text="${propietario.nombreCompleto}">Nombre</h1>
+        <p class="sub"><span th:class="${propietario.activo} ? 'activo-si' : 'activo-no'" th:text="${propietario.activo} ? 'Activo' : 'Inactivo'">Activo</span></p>
+      </div>
+      <div class="acciones" style="margin-top:0" sec:authorize="hasAnyRole('ADMINISTRADOR','RECEPCIONISTA')">
+        <a class="btn btn-secundario" th:href="@{/propietarios/{id}/editar(id=${propietario.id})}">Editar</a>
+        <form th:action="@{/propietarios/{id}/estado(id=${propietario.id})}" method="post" style="margin:0">
+          <input type="hidden" name="activo" th:value="${!propietario.activo}">
+          <button type="submit" th:class="${propietario.activo} ? 'btn btn-peligro' : 'btn btn-secundario'"
+                  th:text="${propietario.activo} ? 'Desactivar' : 'Activar'">Desactivar</button>
+        </form>
+      </div>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <section class="tarjeta">
+      <dl class="ficha">
+        <div><dt>Identificación</dt><dd th:text="${propietario.identificacion}">-</dd></div>
+        <div><dt>Teléfono</dt><dd th:text="${propietario.telefono}">-</dd></div>
+        <div><dt>Correo</dt><dd th:text="${propietario.correo}">-</dd></div>
+        <div><dt>Cliente desde</dt><dd th:text="${#temporals.format(propietario.fechaRegistro, 'dd/MM/yyyy')}">-</dd></div>
+        <div style="grid-column:1/-1"><dt>Dirección</dt><dd th:text="${propietario.direccion}">-</dd></div>
+      </dl>
+    </section>
+
+    <h2>Mascotas</h2>
+    <div class="tabla-envoltura">
+      <table>
+        <thead><tr><th>Nombre</th><th>Especie y raza</th><th>Sexo</th><th>Edad</th><th>Peso</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+          <tr th:each="m : ${mascotas}" th:classappend="${!m.activo} ? 'inactivo'">
+            <td th:text="${m.nombre}">Max</td>
+            <td th:text="|${m.especie.nombre} · ${m.raza.nombre}|">Perro</td>
+            <td th:text="${m.sexoTexto}">Macho</td>
+            <td th:text="${m.edadTexto}">3 años</td>
+            <td th:text="|${m.pesoKg} kg|">10 kg</td>
+            <td><span th:class="${m.activo} ? 'activo-si' : 'activo-no'" th:text="${m.activo} ? 'Activa' : 'Inactiva'">Activa</span></td>
+            <td><a class="btn btn-secundario btn-chico" th:href="@{/mascotas/{id}(id=${m.id})}">Expediente</a></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(mascotas)}"><td colspan="7" class="vacio">Este propietario no tiene mascotas registradas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

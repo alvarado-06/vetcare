@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Usuarios')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('usuarios')}"></nav>
+  <main class="principal">
+    <h1>Usuarios del sistema</h1>
+    <p class="sub">Personal con acceso a VetCare. Las contraseñas se guardan cifradas con BCrypt y nunca se muestran.</p>
+    <div class="tabla-envoltura">
+      <table>
+        <thead><tr><th>Usuario</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr th:each="u : ${usuarios}" th:classappend="${!u.activo} ? 'inactivo'">
+            <td th:text="${u.nombreUsuario}">admin</td>
+            <td th:text="${u.nombreCompleto}">Nombre</td>
+            <td th:text="${u.correo}">correo</td>
+            <td th:text="${u.rol.etiqueta}">Rol</td>
+            <td><span th:class="${u.activo} ? 'activo-si' : 'activo-no'" th:text="${u.activo} ? 'Activo' : 'Inactivo'">Activo</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Perfiles de veterinario</h2>
+    <div class="tabla-envoltura">
+      <table>
+        <thead><tr><th>Veterinario</th><th>Código de colegiado</th><th>Especialidad</th></tr></thead>
+        <tbody>
+          <tr th:each="v : ${veterinarios}">
+            <td th:text="${v.nombreCompleto}">Vet</td>
+            <td th:text="${v.codigoColegiado}">MV-0000</td>
+            <td th:text="${v.especialidad}">Medicina general</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

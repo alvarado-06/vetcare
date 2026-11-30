@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Servicios')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('servicios')}"></nav>
+  <main class="principal">
+    <h1>Servicios de la clínica</h1>
+    <p class="sub">Catálogo de servicios. Solo los activos aparecen al agendar una cita (RF-06).</p>
+    <div class="tabla-envoltura">
+      <table>
+        <thead><tr><th>Servicio</th><th>Descripción</th><th>Duración</th><th>Precio de referencia</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr th:each="s : ${servicios}" th:classappend="${!s.activo} ? 'inactivo'">
+            <td th:text="${s.nombre}">Servicio</td>
+            <td th:text="${s.descripcion}">Descripción</td>
+            <td th:text="|${s.duracionMinutos} min|">30 min</td>
+            <td th:text="|₡${#numbers.formatDecimal(s.precioReferencia, 1, 'POINT', 0, 'COMMA')}|">₡15 000</td>
+            <td><span th:class="${s.activo} ? 'activo-si' : 'activo-no'" th:text="${s.activo} ? 'Activo' : 'Inactivo'">Activo</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

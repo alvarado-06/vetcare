@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Agenda de citas')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('citas')}"></nav>
+  <main class="principal">
+    <div class="titulo-acciones">
+      <div>
+        <h1 sec:authorize="hasRole('VETERINARIO')">Mi agenda</h1>
+        <h1 sec:authorize="!hasRole('VETERINARIO')">Agenda de citas</h1>
+        <p class="sub" th:text="${#temporals.format(fecha, 'EEEE d ''de'' MMMM ''de'' yyyy')}">fecha</p>
+      </div>
+      <a sec:authorize="hasAnyRole('ADMINISTRADOR','RECEPCIONISTA')" class="btn btn-principal" th:href="@{/citas/nueva}">+ Agendar cita</a>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <!-- RF-09: filtros por fecha, veterinario y estado -->
+    <form class="filtros" method="get" th:action="@{/citas}">
+      <div class="campo">
+        <label for="fecha">Fecha</label>
+        <input type="date" id="fecha" name="fecha" th:value="${fecha}">
+      </div>
+      <div class="campo" sec:authorize="!hasRole('VETERINARIO')">
+        <label for="veterinario">Veterinario</label>
+        <select id="veterinario" name="veterinario">
+          <option value="">Todos</option>
+          <option th:each="v : ${veterinarios}" th:value="${v.id}" th:text="${v.nombreCompleto}" th:selected="${v.id == veterinario}">Vet</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="estado">Estado</label>
+        <select id="estado" name="estado">
+          <option value="">Todos</option>
+          <option th:each="e : ${estados}" th:value="${e}" th:text="${e.etiqueta}" th:selected="${e == estado}">Estado</option>
+        </select>
+      </div>
+      <button class="btn btn-secundario" type="submit">Filtrar</button>
+      <a class="btn btn-secundario" th:href="@{/citas(fecha=${fecha.minusDays(1)}, veterinario=${veterinario}, estado=${estado})}">← Día anterior</a>
+      <a class="btn btn-secundario" th:href="@{/citas(fecha=${fecha.plusDays(1)}, veterinario=${veterinario}, estado=${estado})}">Día siguiente →</a>
+    </form>
+
+    <div class="tabla-envoltura">
+      <table>
+        <thead><tr><th>Hora</th><th>Mascota</th><th>Propietario</th><th>Servicio</th><th sec:authorize="!hasRole('VETERINARIO')">Veterinario</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+          <tr th:each="c : ${pagina.content}">
+            <td th:text="|${#temporals.format(c.fechaHoraInicio, 'HH:mm')}–${#temporals.format(c.fechaHoraFin, 'HH:mm')}|">08:00</td>
+            <td th:text="${c.mascota.nombre}">Max</td>
+            <td th:text="${c.mascota.propietario.nombreCompleto}">Dueño</td>
+            <td th:text="${c.servicio.nombre}">Servicio</td>
+            <td sec:authorize="!hasRole('VETERINARIO')" th:text="${c.veterinario.nombreCompleto}">Vet</td>
+            <td><span th:replace="~{fragments/layout :: estado(${c.estado})}"></span></td>
+            <td><a class="btn btn-secundario btn-chico" th:href="@{/citas/{id}(id=${c.id})}">Detalle</a></td>
+          </tr>
+          <tr th:if="${pagina.empty}"><td colspan="7" class="vacio">No hay citas que coincidan con el filtro.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div th:replace="~{fragments/layout :: paginacion(${pagina}, |/citas?fecha=${fecha}&veterinario=${veterinario != null ? veterinario : ''}&estado=${estado != null ? estado : ''}|)}"></div>
+  </main>
+</div>
+</body>
+</html>
