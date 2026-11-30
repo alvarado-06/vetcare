@@ -1,0 +1,147 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1460' height='940' viewBox='0 0 1460 940' font-family='Arial, Helvetica, sans-serif'>
+<rect width='100%' height='100%' fill='#FFFFFF'/>
+<defs><marker id='f' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#1B3A4B'/></marker></defs>
+<rect x='30' y='430' width='200' height='66' rx='8' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<text x='42' y='456' font-size='15' font-weight='bold' fill='#1B3A4B' text-anchor='start' font-style='normal'>Inicio de sesión</text>
+<text x='42' y='478' font-size='12' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>/login · público</text>
+<rect x='300' y='430' width='210' height='66' rx='8' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<text x='312' y='456' font-size='15' font-weight='bold' fill='#1B3A4B' text-anchor='start' font-style='normal'>Panel principal</text>
+<text x='312' y='478' font-size='12' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>/panel · según el rol</text>
+<circle cx='494' cy='450' r='10' fill='#B7791F'/>
+<text x='494' y='455' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>V</text>
+<circle cx='470' cy='450' r='10' fill='#2E7D6B'/>
+<text x='470' y='455' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>R</text>
+<circle cx='446' cy='450' r='10' fill='#1B3A4B'/>
+<text x='446' y='455' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>A</text>
+<rect x='600' y='40' width='230' height='66' rx='8' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<text x='612' y='66' font-size='15' font-weight='bold' fill='#1B3A4B' text-anchor='start' font-style='normal'>Agenda de citas</text>
+<text x='612' y='88' font-size='12' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>/citas · V: solo sus citas</text>
+<circle cx='814' cy='60' r='10' fill='#B7791F'/>
+<text x='814' y='65' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>V</text>
+<circle cx='790' cy='60' r='10' fill='#2E7D6B'/>
+<text x='790' y='65' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>R</text>
+<circle cx='766' cy='60' r='10' fill='#1B3A4B'/>
+<text x='766' y='65' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>A</text>
+<rect x='600' y='160' width='230' height='66' rx='8' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<text x='612' y='186' font-size='15' font-weight='bold' fill='#1B3A4B' text-anchor='start' font-style='normal'>Agendar cita</text>
+<text x='612' y='208' font-size='12' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>/citas/nueva</text>
+<circle cx='814' cy='180' r='10' fill='#2E7D6B'/>
+<text x='814' y='185' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>R</text>
+<circle cx='790' cy='180' r='10' fill='#1B3A4B'/>
+<text x='790' y='185' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>A</text>
+<rect x='600' y='280' width='230' height='66' rx='8' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<text x='612' y='306' font-size='15' font-weight='bold' fill='#1B3A4B' text-anchor='start' font-style='normal'>Propietarios</text>
+<text x='612' y='328' font-size='12' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>/propietarios · búsqueda</text>
+<circle cx='814' cy='300' r='10' fill='#B7791F'/>
+<text x='814' y='305' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>V</text>
+<circle cx='790' cy='300' r='10' fill='#2E7D6B'/>
+<text x='790' y='305' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>R</text>
+<circle cx='766' cy='300' r='10' fill='#1B3A4B'/>
+<text x='766' y='305' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>A</text>
+<rect x='600' y='400' width='230' height='66' rx='8' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<text x='612' y='426' font-size='15' font-weight='bold' fill='#1B3A4B' text-anchor='start' font-style='normal'>Mascotas</text>
+<text x='612' y='448' font-size='12' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>/mascotas · búsqueda</text>
+<circle cx='814' cy='420' r='10' fill='#B7791F'/>
+<text x='814' y='425' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>V</text>
+<circle cx='790' cy='420' r='10' fill='#2E7D6B'/>
+<text x='790' y='425' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>R</text>
+<circle cx='766' cy='420' r='10' fill='#1B3A4B'/>
+<text x='766' y='425' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>A</text>
+<rect x='600' y='520' width='230' height='66' rx='8' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<text x='612' y='546' font-size='15' font-weight='bold' fill='#1B3A4B' text-anchor='start' font-style='normal'>Servicios</text>
+<text x='612' y='568' font-size='12' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>/servicios · catálogo</text>
+<circle cx='814' cy='540' r='10' fill='#B7791F'/>
+<text x='814' y='545' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>V</text>
+<circle cx='790' cy='540' r='10' fill='#2E7D6B'/>
+<text x='790' y='545' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>R</text>
+<circle cx='766' cy='540' r='10' fill='#1B3A4B'/>
+<text x='766' y='545' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>A</text>
+<rect x='600' y='640' width='230' height='66' rx='8' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<text x='612' y='666' font-size='15' font-weight='bold' fill='#1B3A4B' text-anchor='start' font-style='normal'>Usuarios</text>
+<text x='612' y='688' font-size='12' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>/usuarios</text>
+<circle cx='814' cy='660' r='10' fill='#1B3A4B'/>
+<text x='814' y='665' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>A</text>
+<rect x='600' y='760' width='230' height='66' rx='8' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<text x='612' y='786' font-size='15' font-weight='bold' fill='#1B3A4B' text-anchor='start' font-style='normal'>Estado de la base</text>
+<text x='612' y='808' font-size='12' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>/sistema/estado-bd</text>
+<circle cx='814' cy='780' r='10' fill='#1B3A4B'/>
+<text x='814' y='785' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>A</text>
+<rect x='920' y='40' width='270' height='66' rx='8' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<text x='932' y='66' font-size='15' font-weight='bold' fill='#1B3A4B' text-anchor='start' font-style='normal'>Detalle de cita</text>
+<text x='932' y='88' font-size='12' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>datos, atención y bitácora</text>
+<circle cx='1174' cy='60' r='10' fill='#B7791F'/>
+<text x='1174' y='65' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>V</text>
+<circle cx='1150' cy='60' r='10' fill='#2E7D6B'/>
+<text x='1150' y='65' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>R</text>
+<circle cx='1126' cy='60' r='10' fill='#1B3A4B'/>
+<text x='1126' y='65' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>A</text>
+<rect x='920' y='280' width='270' height='66' rx='8' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<text x='932' y='306' font-size='15' font-weight='bold' fill='#1B3A4B' text-anchor='start' font-style='normal'>Detalle de propietario</text>
+<text x='932' y='328' font-size='12' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>datos y sus mascotas</text>
+<circle cx='1174' cy='300' r='10' fill='#B7791F'/>
+<text x='1174' y='305' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>V</text>
+<circle cx='1150' cy='300' r='10' fill='#2E7D6B'/>
+<text x='1150' y='305' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>R</text>
+<circle cx='1126' cy='300' r='10' fill='#1B3A4B'/>
+<text x='1126' y='305' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>A</text>
+<rect x='920' y='400' width='270' height='66' rx='8' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<text x='932' y='426' font-size='15' font-weight='bold' fill='#1B3A4B' text-anchor='start' font-style='normal'>Expediente de mascota</text>
+<text x='932' y='448' font-size='12' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>historial clínico y citas</text>
+<circle cx='1174' cy='420' r='10' fill='#B7791F'/>
+<text x='1174' y='425' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>V</text>
+<circle cx='1150' cy='420' r='10' fill='#2E7D6B'/>
+<text x='1150' y='425' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>R</text>
+<circle cx='1126' cy='420' r='10' fill='#1B3A4B'/>
+<text x='1126' y='425' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>A</text>
+<rect x='1250' y='280' width='190' height='66' rx='8' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<text x='1262' y='306' font-size='15' font-weight='bold' fill='#1B3A4B' text-anchor='start' font-style='normal'>Nuevo / editar</text>
+<text x='1262' y='328' font-size='12' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>formulario de propietario</text>
+<circle cx='1424' cy='300' r='10' fill='#2E7D6B'/>
+<text x='1424' y='305' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>R</text>
+<circle cx='1400' cy='300' r='10' fill='#1B3A4B'/>
+<text x='1400' y='305' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>A</text>
+<rect x='300' y='760' width='230' height='66' rx='8' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<text x='312' y='786' font-size='15' font-weight='bold' fill='#1B3A4B' text-anchor='start' font-style='normal'>Acceso denegado (403)</text>
+<text x='312' y='808' font-size='12' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>URL sin permiso</text>
+<line x1='560' y1='73' x2='560' y2='793' stroke='#1B3A4B' stroke-width='1.8'/>
+<polyline points='510,463 560,463' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<polyline points='560,73 598,73' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<polyline points='560,193 598,193' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<polyline points='560,313 598,313' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<polyline points='560,433 598,433' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<polyline points='560,553 598,553' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<polyline points='560,673 598,673' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<polyline points='560,793 598,793' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<text x='548' y='30' font-size='12' font-weight='normal' fill='#55656F' text-anchor='end' font-style='italic'>menú lateral</text>
+<polyline points='230,452 298,452' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<text x='264' y='444' font-size='12' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>ingresar</text>
+<polyline points='300,482 230,482' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<text x='264' y='500' font-size='12' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>cerrar sesión</text>
+<polyline points='830,73 918,73' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<text x='874' y='65' font-size='12' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>Detalle</text>
+<polyline points='830,178 870,178 870,95 918,95' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<text x='900' y='140' font-size='12' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>guardar</text>
+<polyline points='830,313 918,313' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<text x='874' y='305' font-size='12' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>Ver</text>
+<polyline points='830,433 918,433' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<text x='874' y='425' font-size='12' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>Expediente</text>
+<polyline points='1190,313 1248,313' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<text x='1219' y='305' font-size='12' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>Editar</text>
+<polyline points='830,330 870,330 870,372 1345,372 1345,348' fill='none' stroke='#1B3A4B' stroke-width='1.8'  marker-end='url(#f)'/>
+<text x='1100' y='388' font-size='12' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>Nuevo</text>
+<polyline points='1190,440 1220,440 1220,212 832,212' fill='none' stroke='#1B3A4B' stroke-width='1.8' stroke-dasharray='6 5' marker-end='url(#f)'/>
+<text x='1040' y='230' font-size='12' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>Agendar cita (atajo)</text>
+<polyline points='415,498 415,758' fill='none' stroke='#1B3A4B' stroke-width='1.8' stroke-dasharray='6 5' marker-end='url(#f)'/>
+<text x='470' y='640' font-size='12' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>URL no permitida</text>
+<rect x='30' y='870' width='1400' height='50' rx='6' fill='#F4F7F9' stroke='#8A9BA5'/>
+<circle cx='50' cy='895' r='10' fill='#1B3A4B'/>
+<text x='50' y='900' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>A</text>
+<text x='68' y='900' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>Administrador</text>
+<circle cx='220' cy='895' r='10' fill='#2E7D6B'/>
+<text x='220' y='900' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>R</text>
+<text x='238' y='900' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>Recepcionista</text>
+<circle cx='390' cy='895' r='10' fill='#B7791F'/>
+<text x='390' y='900' font-size='12' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>V</text>
+<text x='408' y='900' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>Veterinario</text>
+<text x='560' y='900' font-size='13' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>Línea continua: navegación principal · Línea discontinua: atajos entre pantallas y redirecciones</text>
+</svg>

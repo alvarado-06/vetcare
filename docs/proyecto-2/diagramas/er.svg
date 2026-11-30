@@ -1,0 +1,339 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1420' height='1275' viewBox='0 0 1420 1275' font-family='Arial, Helvetica, sans-serif'>
+<rect width='100%' height='100%' fill='#FFFFFF'/>
+<defs>
+ <marker id='uno' viewBox='0 0 20 20' refX='20' refY='10' markerWidth='20' markerHeight='20' markerUnits='userSpaceOnUse' orient='auto-start-reverse'>
+  <path d='M11,3 L11,17 M15,3 L15,17' stroke='#1B3A4B' stroke-width='2' fill='none'/></marker>
+ <marker id='muchos' viewBox='0 0 24 20' refX='24' refY='10' markerWidth='24' markerHeight='20' markerUnits='userSpaceOnUse' orient='auto-start-reverse'>
+  <circle cx='6' cy='10' r='4' fill='#fff' stroke='#1B3A4B' stroke-width='2'/><path d='M24,2 L12,10 L24,18 M12,10 L24,10' stroke='#1B3A4B' stroke-width='2' fill='none'/></marker>
+ <marker id='ceroUno' viewBox='0 0 22 20' refX='22' refY='10' markerWidth='22' markerHeight='20' markerUnits='userSpaceOnUse' orient='auto-start-reverse'>
+  <circle cx='8' cy='10' r='4' fill='#fff' stroke='#1B3A4B' stroke-width='2'/><path d='M17,3 L17,17' stroke='#1B3A4B' stroke-width='2' fill='none'/></marker>
+</defs>
+<polyline points='680,80 740,80' fill='none' stroke='#1B3A4B' stroke-width='2' marker-start='url(#uno)' marker-end='url(#muchos)'/>
+<text x='710' y='70' font-size='13' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>agrupa</text>
+<polyline points='890,160 890,320' fill='none' stroke='#1B3A4B' stroke-width='2' marker-start='url(#uno)' marker-end='url(#muchos)'/>
+<text x='898' y='245' font-size='13' font-weight='normal' fill='#55656F' text-anchor='start' font-style='italic'>clasifica</text>
+<polyline points='1250,270 1250,400 1040,400' fill='none' stroke='#1B3A4B' stroke-width='2' marker-start='url(#uno)' marker-end='url(#muchos)'/>
+<text x='1150' y='392' font-size='13' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>posee</text>
+<polyline points='890,582 890,640' fill='none' stroke='#1B3A4B' stroke-width='2' marker-start='url(#uno)' marker-end='url(#muchos)'/>
+<text x='898' y='616' font-size='13' font-weight='normal' fill='#55656F' text-anchor='start' font-style='italic'>tiene</text>
+<polyline points='680,705 740,705' fill='none' stroke='#1B3A4B' stroke-width='2' marker-start='url(#uno)' marker-end='url(#muchos)'/>
+<text x='710' y='696' font-size='13' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>atiende</text>
+<polyline points='1100,705 1040,705' fill='none' stroke='#1B3A4B' stroke-width='2' marker-start='url(#uno)' marker-end='url(#muchos)'/>
+<text x='1070' y='696' font-size='13' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>ofrece</text>
+<polyline points='1040,905 1250,905 1250,1000' fill='none' stroke='#1B3A4B' stroke-width='2' marker-start='url(#uno)' marker-end='url(#ceroUno)'/>
+<text x='1150' y='897' font-size='13' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>genera</text>
+<polyline points='890,946 890,1090 680,1090' fill='none' stroke='#1B3A4B' stroke-width='2' marker-start='url(#uno)' marker-end='url(#muchos)'/>
+<text x='785' y='1082' font-size='13' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>registra cambios</text>
+<polyline points='170,740 170,1150 380,1150' fill='none' stroke='#1B3A4B' stroke-width='2' marker-start='url(#uno)' marker-end='url(#muchos)'/>
+<text x='275' y='1142' font-size='13' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>realiza</text>
+<polyline points='170,438 170,500' fill='none' stroke='#1B3A4B' stroke-width='2' marker-start='url(#uno)' marker-end='url(#muchos)'/>
+<text x='178' y='474' font-size='13' font-weight='normal' fill='#55656F' text-anchor='start' font-style='italic'>asigna</text>
+<polyline points='320,680 380,680' fill='none' stroke='#1B3A4B' stroke-width='2' marker-start='url(#uno)' marker-end='url(#ceroUno)'/>
+<text x='350' y='671' font-size='13' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>perfil</text>
+<polyline points='320,600 780,600 780,640' fill='none' stroke='#1B3A4B' stroke-width='2' marker-start='url(#uno)' marker-end='url(#muchos)'/>
+<text x='550' y='592' font-size='13' font-weight='normal' fill='#55656F' text-anchor='middle' font-style='italic'>agenda</text>
+<rect x='20' y='330' width='300' height='108' rx='6' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<path d='M20,364 L20,336 Q20,330 26,330 L314,330 Q320,330 320,336 L320,364 Z' fill='#1B3A4B'/>
+<text x='170' y='353' font-size='15' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>rol</text>
+<text x='28' y='382' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>PK</text>
+<text x='82' y='382' font-size='13' font-weight='bold' fill='#1F2A30' text-anchor='start' font-style='normal'>id_rol</text>
+<text x='312' y='382' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>TINYINT</text>
+<rect x='21' y='389' width='298' height='22' fill='#F4F7F9'/>
+<text x='28' y='404' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>UK</text>
+<text x='82' y='404' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>nombre</text>
+<text x='312' y='404' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(20)</text>
+<text x='28' y='426' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='82' y='426' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>descripcion</text>
+<text x='312' y='426' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(150)</text>
+<rect x='20' y='500' width='300' height='240' rx='6' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<path d='M20,534 L20,506 Q20,500 26,500 L314,500 Q320,500 320,506 L320,534 Z' fill='#1B3A4B'/>
+<text x='170' y='523' font-size='15' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>usuario</text>
+<text x='28' y='552' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>PK</text>
+<text x='82' y='552' font-size='13' font-weight='bold' fill='#1F2A30' text-anchor='start' font-style='normal'>id_usuario</text>
+<text x='312' y='552' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>INT</text>
+<rect x='21' y='559' width='298' height='22' fill='#F4F7F9'/>
+<text x='28' y='574' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>FK</text>
+<text x='82' y='574' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>id_rol</text>
+<text x='312' y='574' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>TINYINT</text>
+<text x='28' y='596' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>UK</text>
+<text x='82' y='596' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>nombre_usuario</text>
+<text x='312' y='596' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(30)</text>
+<rect x='21' y='603' width='298' height='22' fill='#F4F7F9'/>
+<text x='28' y='618' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='82' y='618' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>contrasena_hash</text>
+<text x='312' y='618' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>CHAR(60)</text>
+<text x='28' y='640' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='82' y='640' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>nombre</text>
+<text x='312' y='640' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(60)</text>
+<rect x='21' y='647' width='298' height='22' fill='#F4F7F9'/>
+<text x='28' y='662' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='82' y='662' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>apellidos</text>
+<text x='312' y='662' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(80)</text>
+<text x='28' y='684' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>UK</text>
+<text x='82' y='684' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>correo</text>
+<text x='312' y='684' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(120)</text>
+<rect x='21' y='691' width='298' height='22' fill='#F4F7F9'/>
+<text x='28' y='706' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='82' y='706' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>activo</text>
+<text x='312' y='706' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>BOOLEAN</text>
+<text x='28' y='728' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='82' y='728' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>fecha_creacion</text>
+<text x='312' y='728' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>DATETIME</text>
+<rect x='380' y='30' width='300' height='108' rx='6' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<path d='M380,64 L380,36 Q380,30 386,30 L674,30 Q680,30 680,36 L680,64 Z' fill='#1B3A4B'/>
+<text x='530' y='53' font-size='15' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>especie</text>
+<text x='388' y='82' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>PK</text>
+<text x='442' y='82' font-size='13' font-weight='bold' fill='#1F2A30' text-anchor='start' font-style='normal'>id_especie</text>
+<text x='672' y='82' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>SMALLINT</text>
+<rect x='381' y='89' width='298' height='22' fill='#F4F7F9'/>
+<text x='388' y='104' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>UK</text>
+<text x='442' y='104' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>nombre</text>
+<text x='672' y='104' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(40)</text>
+<text x='388' y='126' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='442' y='126' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>activo</text>
+<text x='672' y='126' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>BOOLEAN</text>
+<rect x='380' y='640' width='300' height='130' rx='6' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<path d='M380,674 L380,646 Q380,640 386,640 L674,640 Q680,640 680,646 L680,674 Z' fill='#1B3A4B'/>
+<text x='530' y='663' font-size='15' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>veterinario</text>
+<text x='388' y='692' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>PK</text>
+<text x='442' y='692' font-size='13' font-weight='bold' fill='#1F2A30' text-anchor='start' font-style='normal'>id_veterinario</text>
+<text x='672' y='692' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>INT</text>
+<rect x='381' y='699' width='298' height='22' fill='#F4F7F9'/>
+<text x='388' y='714' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>FK UK</text>
+<text x='442' y='714' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>id_usuario</text>
+<text x='672' y='714' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>INT</text>
+<text x='388' y='736' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>UK</text>
+<text x='442' y='736' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>codigo_colegiado</text>
+<text x='672' y='736' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(15)</text>
+<rect x='381' y='743' width='298' height='22' fill='#F4F7F9'/>
+<text x='388' y='758' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='442' y='758' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>especialidad</text>
+<text x='672' y='758' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(60)</text>
+<rect x='380' y='1000' width='300' height='196' rx='6' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<path d='M380,1034 L380,1006 Q380,1000 386,1000 L674,1000 Q680,1000 680,1006 L680,1034 Z' fill='#1B3A4B'/>
+<text x='530' y='1023' font-size='15' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>historial_estado_cita</text>
+<text x='388' y='1052' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>PK</text>
+<text x='442' y='1052' font-size='13' font-weight='bold' fill='#1F2A30' text-anchor='start' font-style='normal'>id_historial</text>
+<text x='672' y='1052' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>INT</text>
+<rect x='381' y='1059' width='298' height='22' fill='#F4F7F9'/>
+<text x='388' y='1074' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>FK</text>
+<text x='442' y='1074' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>id_cita</text>
+<text x='672' y='1074' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>INT</text>
+<text x='388' y='1096' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>FK</text>
+<text x='442' y='1096' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>id_usuario</text>
+<text x='672' y='1096' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>INT</text>
+<rect x='381' y='1103' width='298' height='22' fill='#F4F7F9'/>
+<text x='388' y='1118' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='442' y='1118' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>estado_anterior</text>
+<text x='672' y='1118' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(12) N</text>
+<text x='388' y='1140' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='442' y='1140' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>estado_nuevo</text>
+<text x='672' y='1140' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(12)</text>
+<rect x='381' y='1147' width='298' height='22' fill='#F4F7F9'/>
+<text x='388' y='1162' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='442' y='1162' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>fecha_hora</text>
+<text x='672' y='1162' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>DATETIME</text>
+<text x='388' y='1184' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='442' y='1184' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>comentario</text>
+<text x='672' y='1184' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(200)</text>
+<rect x='740' y='30' width='300' height='130' rx='6' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<path d='M740,64 L740,36 Q740,30 746,30 L1034,30 Q1040,30 1040,36 L1040,64 Z' fill='#1B3A4B'/>
+<text x='890' y='53' font-size='15' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>raza</text>
+<text x='748' y='82' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>PK</text>
+<text x='802' y='82' font-size='13' font-weight='bold' fill='#1F2A30' text-anchor='start' font-style='normal'>id_raza</text>
+<text x='1032' y='82' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>SMALLINT</text>
+<rect x='741' y='89' width='298' height='22' fill='#F4F7F9'/>
+<text x='748' y='104' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>FK UK*</text>
+<text x='802' y='104' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>id_especie</text>
+<text x='1032' y='104' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>SMALLINT</text>
+<text x='748' y='126' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>UK*</text>
+<text x='802' y='126' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>nombre</text>
+<text x='1032' y='126' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(60)</text>
+<rect x='741' y='133' width='298' height='22' fill='#F4F7F9'/>
+<text x='748' y='148' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='802' y='148' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>activo</text>
+<text x='1032' y='148' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>BOOLEAN</text>
+<rect x='740' y='320' width='300' height='262' rx='6' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<path d='M740,354 L740,326 Q740,320 746,320 L1034,320 Q1040,320 1040,326 L1040,354 Z' fill='#1B3A4B'/>
+<text x='890' y='343' font-size='15' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>mascota</text>
+<text x='748' y='372' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>PK</text>
+<text x='802' y='372' font-size='13' font-weight='bold' fill='#1F2A30' text-anchor='start' font-style='normal'>id_mascota</text>
+<text x='1032' y='372' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>INT</text>
+<rect x='741' y='379' width='298' height='22' fill='#F4F7F9'/>
+<text x='748' y='394' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>FK</text>
+<text x='802' y='394' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>id_propietario</text>
+<text x='1032' y='394' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>INT</text>
+<text x='748' y='416' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>FK</text>
+<text x='802' y='416' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>id_raza</text>
+<text x='1032' y='416' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>SMALLINT</text>
+<rect x='741' y='423' width='298' height='22' fill='#F4F7F9'/>
+<text x='748' y='438' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='802' y='438' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>nombre</text>
+<text x='1032' y='438' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(40)</text>
+<text x='748' y='460' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='802' y='460' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>sexo</text>
+<text x='1032' y='460' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>CHAR(1)</text>
+<rect x='741' y='467' width='298' height='22' fill='#F4F7F9'/>
+<text x='748' y='482' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='802' y='482' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>fecha_nacimiento</text>
+<text x='1032' y='482' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>DATE N</text>
+<text x='748' y='504' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='802' y='504' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>peso_kg</text>
+<text x='1032' y='504' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>DECIMAL(5,2)</text>
+<rect x='741' y='511' width='298' height='22' fill='#F4F7F9'/>
+<text x='748' y='526' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='802' y='526' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>color</text>
+<text x='1032' y='526' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(40)</text>
+<text x='748' y='548' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='802' y='548' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>activo</text>
+<text x='1032' y='548' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>BOOLEAN</text>
+<rect x='741' y='555' width='298' height='22' fill='#F4F7F9'/>
+<text x='748' y='570' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='802' y='570' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>fecha_registro</text>
+<text x='1032' y='570' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>DATETIME</text>
+<rect x='740' y='640' width='300' height='306' rx='6' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<path d='M740,674 L740,646 Q740,640 746,640 L1034,640 Q1040,640 1040,646 L1040,674 Z' fill='#1B3A4B'/>
+<text x='890' y='663' font-size='15' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>cita</text>
+<text x='748' y='692' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>PK</text>
+<text x='802' y='692' font-size='13' font-weight='bold' fill='#1F2A30' text-anchor='start' font-style='normal'>id_cita</text>
+<text x='1032' y='692' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>INT</text>
+<rect x='741' y='699' width='298' height='22' fill='#F4F7F9'/>
+<text x='748' y='714' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>FK</text>
+<text x='802' y='714' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>id_mascota</text>
+<text x='1032' y='714' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>INT</text>
+<text x='748' y='736' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>FK</text>
+<text x='802' y='736' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>id_veterinario</text>
+<text x='1032' y='736' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>INT</text>
+<rect x='741' y='743' width='298' height='22' fill='#F4F7F9'/>
+<text x='748' y='758' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>FK</text>
+<text x='802' y='758' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>id_servicio</text>
+<text x='1032' y='758' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>SMALLINT</text>
+<text x='748' y='780' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>FK</text>
+<text x='802' y='780' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>id_usuario_registro</text>
+<text x='1032' y='780' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>INT</text>
+<rect x='741' y='787' width='298' height='22' fill='#F4F7F9'/>
+<text x='748' y='802' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='802' y='802' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>fecha_hora_inicio</text>
+<text x='1032' y='802' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>DATETIME</text>
+<text x='748' y='824' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='802' y='824' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>fecha_hora_fin</text>
+<text x='1032' y='824' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>DATETIME</text>
+<rect x='741' y='831' width='298' height='22' fill='#F4F7F9'/>
+<text x='748' y='846' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='802' y='846' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>motivo</text>
+<text x='1032' y='846' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(200)</text>
+<text x='748' y='868' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='802' y='868' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>estado</text>
+<text x='1032' y='868' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(12)</text>
+<rect x='741' y='875' width='298' height='22' fill='#F4F7F9'/>
+<text x='748' y='890' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='802' y='890' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>reprogramaciones</text>
+<text x='1032' y='890' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>TINYINT</text>
+<text x='748' y='912' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='802' y='912' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>motivo_cancelacion</text>
+<text x='1032' y='912' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(200) N</text>
+<rect x='741' y='919' width='298' height='22' fill='#F4F7F9'/>
+<text x='748' y='934' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='802' y='934' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>fecha_registro</text>
+<text x='1032' y='934' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>DATETIME</text>
+<rect x='1100' y='30' width='300' height='240' rx='6' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<path d='M1100,64 L1100,36 Q1100,30 1106,30 L1394,30 Q1400,30 1400,36 L1400,64 Z' fill='#1B3A4B'/>
+<text x='1250' y='53' font-size='15' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>propietario</text>
+<text x='1108' y='82' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>PK</text>
+<text x='1162' y='82' font-size='13' font-weight='bold' fill='#1F2A30' text-anchor='start' font-style='normal'>id_propietario</text>
+<text x='1392' y='82' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>INT</text>
+<rect x='1101' y='89' width='298' height='22' fill='#F4F7F9'/>
+<text x='1108' y='104' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>UK</text>
+<text x='1162' y='104' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>identificacion</text>
+<text x='1392' y='104' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(12)</text>
+<text x='1108' y='126' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='126' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>nombre</text>
+<text x='1392' y='126' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(60)</text>
+<rect x='1101' y='133' width='298' height='22' fill='#F4F7F9'/>
+<text x='1108' y='148' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='148' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>apellidos</text>
+<text x='1392' y='148' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(80)</text>
+<text x='1108' y='170' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='170' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>telefono</text>
+<text x='1392' y='170' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>CHAR(8)</text>
+<rect x='1101' y='177' width='298' height='22' fill='#F4F7F9'/>
+<text x='1108' y='192' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>UK</text>
+<text x='1162' y='192' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>correo</text>
+<text x='1392' y='192' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(120)</text>
+<text x='1108' y='214' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='214' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>direccion</text>
+<text x='1392' y='214' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(200)</text>
+<rect x='1101' y='221' width='298' height='22' fill='#F4F7F9'/>
+<text x='1108' y='236' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='236' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>activo</text>
+<text x='1392' y='236' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>BOOLEAN</text>
+<text x='1108' y='258' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='258' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>fecha_registro</text>
+<text x='1392' y='258' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>DATETIME</text>
+<rect x='1100' y='640' width='300' height='174' rx='6' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<path d='M1100,674 L1100,646 Q1100,640 1106,640 L1394,640 Q1400,640 1400,646 L1400,674 Z' fill='#1B3A4B'/>
+<text x='1250' y='663' font-size='15' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>servicio</text>
+<text x='1108' y='692' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>PK</text>
+<text x='1162' y='692' font-size='13' font-weight='bold' fill='#1F2A30' text-anchor='start' font-style='normal'>id_servicio</text>
+<text x='1392' y='692' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>SMALLINT</text>
+<rect x='1101' y='699' width='298' height='22' fill='#F4F7F9'/>
+<text x='1108' y='714' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>UK</text>
+<text x='1162' y='714' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>nombre</text>
+<text x='1392' y='714' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(60)</text>
+<text x='1108' y='736' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='736' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>descripcion</text>
+<text x='1392' y='736' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(200)</text>
+<rect x='1101' y='743' width='298' height='22' fill='#F4F7F9'/>
+<text x='1108' y='758' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='758' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>duracion_minutos</text>
+<text x='1392' y='758' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>SMALLINT</text>
+<text x='1108' y='780' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='780' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>precio_referencia</text>
+<text x='1392' y='780' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>DECIMAL(10,2)</text>
+<rect x='1101' y='787' width='298' height='22' fill='#F4F7F9'/>
+<text x='1108' y='802' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='802' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>activo</text>
+<text x='1392' y='802' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>BOOLEAN</text>
+<rect x='1100' y='1000' width='300' height='240' rx='6' fill='#fff' stroke='#1B3A4B' stroke-width='2'/>
+<path d='M1100,1034 L1100,1006 Q1100,1000 1106,1000 L1394,1000 Q1400,1000 1400,1006 L1400,1034 Z' fill='#1B3A4B'/>
+<text x='1250' y='1023' font-size='15' font-weight='bold' fill='#FFFFFF' text-anchor='middle' font-style='normal'>atencion</text>
+<text x='1108' y='1052' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>PK</text>
+<text x='1162' y='1052' font-size='13' font-weight='bold' fill='#1F2A30' text-anchor='start' font-style='normal'>id_atencion</text>
+<text x='1392' y='1052' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>INT</text>
+<rect x='1101' y='1059' width='298' height='22' fill='#F4F7F9'/>
+<text x='1108' y='1074' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'>FK UK</text>
+<text x='1162' y='1074' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>id_cita</text>
+<text x='1392' y='1074' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>INT</text>
+<text x='1108' y='1096' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='1096' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>diagnostico</text>
+<text x='1392' y='1096' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(500)</text>
+<rect x='1101' y='1103' width='298' height='22' fill='#F4F7F9'/>
+<text x='1108' y='1118' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='1118' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>tratamiento</text>
+<text x='1392' y='1118' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(500) N</text>
+<text x='1108' y='1140' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='1140' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>peso_kg</text>
+<text x='1392' y='1140' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>DECIMAL(5,2)</text>
+<rect x='1101' y='1147' width='298' height='22' fill='#F4F7F9'/>
+<text x='1108' y='1162' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='1162' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>temperatura_c</text>
+<text x='1392' y='1162' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>DECIMAL(4,1)</text>
+<text x='1108' y='1184' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='1184' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>observaciones</text>
+<text x='1392' y='1184' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>VARCHAR(500) N</text>
+<rect x='1101' y='1191' width='298' height='22' fill='#F4F7F9'/>
+<text x='1108' y='1206' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='1206' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>fecha_proximo_control</text>
+<text x='1392' y='1206' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>DATE N</text>
+<text x='1108' y='1228' font-size='11' font-weight='bold' fill='#2E7D6B' text-anchor='start' font-style='normal'></text>
+<text x='1162' y='1228' font-size='13' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>fecha_registro</text>
+<text x='1392' y='1228' font-size='11' font-weight='normal' fill='#55656F' text-anchor='end' font-style='normal'>DATETIME</text>
+<rect x='20' y='1200' width='330' height='62' rx='6' fill='#F4F7F9' stroke='#8A9BA5'/>
+<line x1='34' y1='1222' x2='94' y2='1222' stroke='#1B3A4B' stroke-width='2' marker-end='url(#uno)'/>
+<text x='104' y='1226' font-size='12' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>uno (obligatorio)</text>
+<line x1='200' y1='1222' x2='260' y2='1222' stroke='#1B3A4B' stroke-width='2' marker-end='url(#muchos)'/>
+<text x='268' y='1226' font-size='12' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>cero o muchos</text>
+<line x1='34' y1='1248' x2='94' y2='1248' stroke='#1B3A4B' stroke-width='2' marker-end='url(#ceroUno)'/>
+<text x='104' y='1252' font-size='12' font-weight='normal' fill='#1F2A30' text-anchor='start' font-style='normal'>cero o uno</text>
+<text x='200' y='1252' font-size='12' font-weight='normal' fill='#55656F' text-anchor='start' font-style='normal'>PK, FK, UK · N = nulo</text>
+</svg>
