@@ -1,0 +1,16 @@
+# Compilación e IDE
+target/
+.idea/
+*.iml
+.vscode/
+
+# Credenciales y registros: nunca se suben al repositorio (RNF-01)
+.env
+*.log
+
+# Archivos temporales de Office
+~$*
+
+# Informes entregados aparte (contienen datos personales del estudiante)
+docs/**/*.docx
+docs/**/*.pdf

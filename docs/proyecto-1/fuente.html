@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Proyecto 1 - VetCare</title>
+<style>
+  @page { size: 8.5in 11in; margin: 2.54cm; }
+  body { font-family: Arial, sans-serif; font-size: 12pt; }
+  p { font-family: Arial; font-size: 12pt; line-height: 150%; text-align: justify; margin: 0 0 8pt 0; }
+  li { font-family: Arial; font-size: 12pt; line-height: 150%; text-align: justify; margin: 0 0 4pt 0; }
+  h1 { font-family: Arial; font-size: 16pt; font-weight: bold; color: #1B3A4B; margin: 18pt 0 10pt 0; line-height: 150%; border-bottom: 1.5pt solid #4472C4; }
+  h2 { font-family: Arial; font-size: 13pt; font-weight: bold; color: #1B3A4B; margin: 12pt 0 6pt 0; line-height: 150%; }
+  p.portada { text-align: center; margin: 0 0 6pt 0; }
+  p.tnum { font-weight: bold; margin: 12pt 0 0 0; text-align: left; page-break-after: avoid; }
+  p.ttit { font-style: italic; margin: 0 0 4pt 0; text-align: left; page-break-after: avoid; }
+  tr { page-break-inside: avoid; }
+  p.fuente { font-size: 10pt; line-height: 115%; margin: 4pt 0 12pt 0; text-align: left; }
+  p.ref { margin-left: 36pt; text-indent: -36pt; text-align: left; }
+  p.fig { text-align: center; margin: 4pt 0; page-break-after: avoid; }
+  table { border-collapse: collapse; width: 100%; }
+  th { font-family: Arial; font-size: 10pt; background: #1B3A4B; color: #FFFFFF; border: 1px solid #8A9BA5; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+  td { font-family: Arial; font-size: 10pt; border: 1px solid #8A9BA5; padding: 3pt 5pt; text-align: left; vertical-align: top; line-height: 115%; }
+  td.k { font-weight: bold; }
+  .ph { background: yellow; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PORTADA ======================= -->
+<p class="portada">&nbsp;</p>
+<p class="portada"><b>UNIVERSIDAD INTERNACIONAL SAN ISIDRO LABRADOR</b></p>
+<p class="portada">Facultad de Ingeniería de Sistemas</p>
+<p class="portada">&nbsp;</p>
+<p class="portada" style="font-size:20pt"><b>Proyecto final programado</b></p>
+<p class="portada">Curso ISB-32 Programación Avanzada</p>
+<p class="portada">&nbsp;</p>
+<p class="portada"><b>Proyecto 1 · Avance 1: Propuesta y requerimientos</b></p>
+<p class="portada">&nbsp;</p>
+<p class="portada" style="font-size:18pt"><b>VetCare</b></p>
+<p class="portada">Sistema web de gestión de citas y expedientes clínicos para la Clínica Veterinaria Huellitas</p>
+<p class="portada">&nbsp;</p>
+<p class="portada">&nbsp;</p>
+<p class="portada">Estudiante: <span class="ph">[Nombre completo]</span></p>
+<p class="portada">Persona docente: Estefanía Boza Villalobos</p>
+<p class="portada">I cuatrimestre 2026 (IC-2026)</p>
+<p class="portada">&nbsp;</p>
+<p class="portada"><b>Documento individual</b></p>
+
+<br clear="all" style="page-break-before:always">
+
+<!-- ======================= DATOS DEL PROYECTO ======================= -->
+<p class="tnum" style="font-size:16pt; color:#1B3A4B; border-bottom:1.5pt solid #4472C4">Datos del proyecto</p>
+<table>
+<tr><td class="k" style="width:38%">Nombre del proyecto</td><td style="width:62%">VetCare: sistema web de gestión de citas y expedientes clínicos para la Clínica Veterinaria Huellitas</td></tr>
+<tr><td class="k">Nombre completo del estudiante</td><td><span class="ph">[Nombre completo]</span></td></tr>
+<tr><td class="k">Número de identificación</td><td><span class="ph">[Número de identificación]</span></td></tr>
+<tr><td class="k">Sede</td><td><span class="ph">[Sede]</span></td></tr>
+<tr><td class="k">Curso</td><td>ISB-32 Programación Avanzada</td></tr>
+<tr><td class="k">Persona docente</td><td>Estefanía Boza Villalobos</td></tr>
+<tr><td class="k">Cuatrimestre y año</td><td>I cuatrimestre, 2026</td></tr>
+<tr><td class="k">Fecha de la entrega correspondiente</td><td><span class="ph">[Fecha de entrega del Proyecto 1]</span></td></tr>
+<tr><td class="k">Enlace del repositorio Git</td><td><span class="ph">[Enlace del repositorio]</span></td></tr>
+<tr><td class="k">Enlace del video final</td><td>No aplica en este avance (se entrega en el Proyecto 3).</td></tr>
+</table>
+<p>&nbsp;</p>
+<p class="tnum">Tabla 1</p>
+<p class="ttit">Historial de avances</p>
+<table>
+<tr><th style="width:18%">Entrega</th><th style="width:20%">Fecha</th><th style="width:12%">Versión</th><th style="width:50%">Correcciones incorporadas</th></tr>
+<tr><td>Proyecto 1</td><td><span class="ph">[Fecha]</span></td><td>1.0</td><td>Versión inicial de la propuesta.</td></tr>
+<tr><td>Proyecto 2</td><td></td><td>2.0</td><td></td></tr>
+<tr><td>Proyecto 3</td><td></td><td>3.0</td><td></td></tr>
+</table>
+<p class="fuente">Fuente: elaboración propia.</p>
+
+<br clear="all" style="page-break-before:always">
+
+<!-- ======================= ÍNDICE ======================= -->
+<p class="tnum" style="text-align:center; font-size:14pt; color:#1B3A4B">Índice</p>
+<p>[[TOC]]</p>
+
+<br clear="all" style="page-break-before:always">
+
+<!-- ======================= 1 INTRODUCCIÓN ======================= -->
+<h1>1 Introducción</h1>
+<p>Las clínicas veterinarias pequeñas atienden todos los días a mascotas que necesitan consultas, vacunas, desparasitaciones y controles periódicos. Para dar una atención oportuna, la clínica debe saber qué citas tiene programadas, qué veterinario atenderá cada una y cuál es el historial clínico de cada paciente. Cuando esa información se lleva en agendas de papel, hojas de cálculo o mensajes de WhatsApp, se vuelve difícil de consultar, se pierde con facilidad y no se puede controlar quién la modifica.</p>
+<p>Este documento corresponde al Proyecto 1 del proyecto final programado del curso ISB-32 Programación Avanzada. Su propósito es definir el problema de la <i>Clínica Veterinaria Huellitas</i>, un caso simulado, y establecer el alcance del sistema web que se desarrollará durante el cuatrimestre para apoyar la gestión de su agenda de citas y de los expedientes de sus pacientes.</p>
+<p>El documento se organiza de la siguiente manera: la sección 2 describe el problema y plantea la pregunta del proyecto; la sección 3 presenta el nombre del proyecto; las secciones 4 y 5 exponen los objetivos y la justificación; la sección 6 delimita los alcances y exclusiones; la sección 7 define los usuarios y sus roles; la sección 8 detalla los requerimientos funcionales, no funcionales, las reglas de negocio y el proceso principal; y la sección 9 describe las tecnologías, la arquitectura preliminar y el cronograma. Al final se incluyen la declaración del uso de inteligencia artificial y las referencias.</p>
+
+<!-- ======================= 2 PROBLEMA ======================= -->
+<h1>2 Problema</h1>
+<h2>2.1 Situación actual</h2>
+<p>La <i>Clínica Veterinaria Huellitas</i> es un establecimiento ficticio, definido para este proyecto, que cuenta con dos médicos veterinarios y una persona recepcionista, y atiende principalmente perros y gatos. Actualmente gestiona su operación así:</p>
+<ul>
+<li>Las citas se anotan en una agenda de papel y se coordinan con los propietarios por llamada o WhatsApp.</li>
+<li>Los datos de propietarios y mascotas se guardan en una hoja de cálculo compartida, sin validaciones.</li>
+<li>Las notas de cada consulta (diagnóstico, tratamiento y peso) se escriben en fichas físicas archivadas por apellido del propietario.</li>
+<li>No queda registro de quién creó, reprogramó o canceló una cita, ni del motivo de una cancelación.</li>
+</ul>
+<h2>2.2 Personas afectadas</h2>
+<p>El problema afecta a la persona administradora de la clínica, que no cuenta con información confiable para tomar decisiones; a la persona recepcionista, que coordina la agenda manualmente; a los médicos veterinarios, que atienden sin acceso inmediato al historial del paciente; y, de forma indirecta, a los propietarios de las mascotas.</p>
+<h2>2.3 Consecuencias</h2>
+<ul>
+<li><b>Choques de horario:</b> dos citas pueden quedar asignadas al mismo veterinario a la misma hora, lo que provoca esperas y reprogramaciones.</li>
+<li><b>Historial clínico disperso:</b> localizar las atenciones anteriores de una mascota toma tiempo y algunas fichas se extravían.</li>
+<li><b>Estados de cita poco claros:</b> no se distingue entre citas confirmadas, canceladas o a las que el cliente no asistió.</li>
+<li><b>Falta de indicadores:</b> la administración no sabe cuántas citas se atienden por día, qué servicios se solicitan más ni cuántos clientes no se presentan.</li>
+<li><b>Sin control de acceso:</b> cualquier persona con acceso a la hoja de cálculo puede modificar o borrar información.</li>
+</ul>
+<h2>2.4 Evidencias disponibles</h2>
+<p>Al tratarse de un caso simulado, la evidencia corresponde a la descripción del proceso actual elaborada para el caso: una agenda en papel sin control de traslapes, una hoja de cálculo con registros de propietarios sin validar y fichas clínicas físicas sin respaldo. Estos elementos permiten identificar los puntos del proceso donde se originan los errores y que el sistema debe atender.</p>
+<h2>2.5 Pregunta del proyecto</h2>
+<p><b>¿Cómo puede la Clínica Veterinaria Huellitas controlar la agenda de citas de sus veterinarios y centralizar el historial clínico de las mascotas, de modo que se eviten los choques de horario, se conozca el estado de cada cita y se restrinja el acceso a la información según la función de cada persona usuaria?</b></p>
+
+<!-- ======================= 3 NOMBRE ======================= -->
+<h1>3 Nombre del proyecto</h1>
+<p><b>Nombre:</b> VetCare: sistema web de gestión de citas y expedientes clínicos para la Clínica Veterinaria Huellitas.</p>
+
+<!-- ======================= 4 OBJETIVOS ======================= -->
+<h1>4 Objetivos</h1>
+<h2>4.1 Objetivo general</h2>
+<p>Desarrollar un sistema web que permita a la Clínica Veterinaria Huellitas gestionar propietarios, mascotas, citas y expedientes clínicos mediante un flujo de estados controlado y un acceso diferenciado por roles, con el fin de evitar choques de horario en la agenda y centralizar el historial de atención de cada mascota.</p>
+<h2>4.2 Objetivos específicos</h2>
+<p class="tnum">Tabla 2</p>
+<p class="ttit">Objetivos específicos del proyecto</p>
+<table>
+<tr><th style="width:8%">N.°</th><th style="width:92%">Objetivo específico</th></tr>
+<tr><td>1</td><td>Diseñar una base de datos relacional normalizada que almacene usuarios, roles, propietarios, mascotas, servicios, citas y atenciones, con llaves foráneas y restricciones de integridad verificables mediante un script ejecutable desde cero.</td></tr>
+<tr><td>2</td><td>Implementar el inicio y cierre de sesión con contraseñas cifradas y tres roles (Administrador, Recepcionista y Veterinario), de modo que cada rol acceda únicamente a las funciones que le corresponden.</td></tr>
+<tr><td>3</td><td>Desarrollar el registro, la consulta, la modificación y la desactivación de propietarios, mascotas, servicios y usuarios, con validaciones de entrada y mensajes comprensibles.</td></tr>
+<tr><td>4</td><td>Implementar el proceso de citas (agendar, confirmar, reprogramar, cancelar, registrar inasistencia, iniciar y registrar la atención) aplicando las reglas de disponibilidad y de transición de estados definidas en este documento.</td></tr>
+<tr><td>5</td><td>Presentar un panel de indicadores con las citas del día por estado, las atenciones del mes y los servicios más solicitados.</td></tr>
+<tr><td>6</td><td>Verificar el funcionamiento del sistema mediante un plan de pruebas con al menos dos escenarios válidos y dos de error del proceso principal, y documentar su instalación y uso.</td></tr>
+</table>
+<p class="fuente">Fuente: elaboración propia.</p>
+
+<!-- ======================= 5 JUSTIFICACIÓN ======================= -->
+<h1>5 Justificación</h1>
+<p><b>Necesidad.</b> La gestión de citas y expedientes es la actividad central de una clínica veterinaria; un error en ella se traduce en tiempo perdido, en una mala experiencia para el cliente y en riesgos para la salud del animal. Un sistema que valide la disponibilidad antes de agendar y que solo permita transiciones de estado válidas ataca directamente las causas de los problemas descritos en la sección 2.</p>
+<p><b>Beneficiarios.</b> La administración obtiene indicadores y control de usuarios; la recepción dispone de una agenda única que impide traslapes; los veterinarios consultan el historial completo del paciente antes y durante la consulta; y los propietarios reciben un servicio más ordenado y puntual.</p>
+<p><b>Aporte.</b> El proyecto integra el análisis de requisitos, el diseño de datos, la programación en capas, la persistencia, la seguridad, las validaciones, las pruebas y el control de versiones. Sommerville (2011) señala que una arquitectura en capas, que separa la presentación, la lógica de negocio y el acceso a datos, facilita el mantenimiento y la prueba de cada componente; este enfoque se adopta en la sección 9. Además, el uso de contraseñas cifradas y de autorización por rol responde a las prácticas recomendadas de seguridad en aplicaciones web Java (Ortega Candel, 2019).</p>
+<p><b>Viabilidad.</b> El proyecto es viable técnicamente porque las herramientas son gratuitas y forman parte de los contenidos del curso; es viable económicamente porque no requiere licencias, servidores ni dominios; y es viable en tiempo porque el alcance se limita a un único proceso principal y a las entidades necesarias, distribuidas en trece semanas (véase la Tabla 13).</p>
+
+<!-- ======================= 6 ALCANCES ======================= -->
+<h1>6 Alcances y exclusiones</h1>
+<p class="tnum">Tabla 3</p>
+<p class="ttit">Alcances y exclusiones del sistema</p>
+<table>
+<tr><th style="width:50%">El sistema incluirá</th><th style="width:50%">El sistema no incluirá</th></tr>
+<tr><td>Inicio y cierre de sesión con tres roles.</td><td>Portal para que los propietarios agenden sus propias citas.</td></tr>
+<tr><td>Administración de usuarios y asignación de roles.</td><td>Facturación, cobros o pagos reales.</td></tr>
+<tr><td>Registro, consulta, edición y desactivación de propietarios, mascotas, especies y servicios.</td><td>Inventario de medicamentos, farmacia o venta de productos.</td></tr>
+<tr><td>Agenda de citas con validación de disponibilidad y control de estados.</td><td>Envío real de correos, SMS o WhatsApp (recordatorios).</td></tr>
+<tr><td>Registro de la atención veterinaria y consulta del historial clínico.</td><td>Hospitalización, cirugía o laboratorio.</td></tr>
+<tr><td>Bitácora de cambios de estado de cada cita.</td><td>Gestión de varias sucursales.</td></tr>
+<tr><td>Búsquedas y filtros por nombre, identificación, fecha, veterinario y estado.</td><td>Aplicación móvil nativa y publicación en un servidor público.</td></tr>
+<tr><td>Panel de indicadores para la administración.</td><td>Servicios REST (solo como posible ampliación).</td></tr>
+<tr><td>Validaciones, mensajes de confirmación y páginas de error.</td><td>Datos personales reales: todos los datos serán ficticios.</td></tr>
+</table>
+<p class="fuente">Fuente: elaboración propia.</p>
+
+<!-- ======================= 7 USUARIOS ======================= -->
+<h1>7 Usuarios y roles</h1>
+<p>Cada usuario tendrá exactamente un rol, y el menú y las rutas disponibles dependerán de ese rol.</p>
+<p class="tnum">Tabla 4</p>
+<p class="ttit">Usuarios, responsabilidades y acciones permitidas</p>
+<table>
+<tr><th style="width:18%">Rol</th><th style="width:34%">Responsabilidades</th><th style="width:48%">Acciones permitidas</th></tr>
+<tr><td><b>Administrador</b></td><td>Configurar el sistema, administrar el personal con acceso y supervisar la operación de la clínica.</td><td>Todas las acciones del sistema; gestionar usuarios y roles; gestionar servicios y especies; consultar el panel de indicadores y la bitácora de citas.</td></tr>
+<tr><td><b>Recepcionista</b></td><td>Atender a los clientes, mantener actualizados sus datos y administrar la agenda.</td><td>Gestionar propietarios y mascotas; agendar, confirmar, reprogramar y cancelar citas; registrar inasistencias; consultar la agenda de todos los veterinarios.</td></tr>
+<tr><td><b>Veterinario</b></td><td>Atender a las mascotas y registrar la información clínica de cada consulta.</td><td>Consultar su propia agenda; iniciar la atención de una cita confirmada; registrar diagnóstico y tratamiento; consultar el historial clínico de las mascotas.</td></tr>
+</table>
+<p class="fuente">Fuente: elaboración propia.</p>
+
+<!-- ======================= 8 REQUERIMIENTOS ======================= -->
+<h1>8 Requerimientos</h1>
+<h2>8.1 Requerimientos funcionales</h2>
+<p class="tnum">Tabla 5</p>
+<p class="ttit">Requerimientos funcionales</p>
+<table>
+<tr><th style="width:9%">Código</th><th style="width:40%">Requerimiento</th><th style="width:10%">Prioridad</th><th style="width:41%">Criterio de aceptación</th></tr>
+<tr><td>RF-01</td><td>El sistema permitirá iniciar sesión con nombre de usuario y contraseña.</td><td>Alta</td><td>Con credenciales válidas y cuenta activa se muestra el panel de inicio del rol; con credenciales inválidas se muestra «Usuario o contraseña incorrectos» y no se ingresa.</td></tr>
+<tr><td>RF-02</td><td>El sistema permitirá cerrar la sesión desde el menú.</td><td>Alta</td><td>La sesión se invalida, se redirige al inicio de sesión con un mensaje de confirmación y las páginas internas ya no son accesibles.</td></tr>
+<tr><td>RF-03</td><td>El sistema permitirá registrar, consultar, editar, activar y desactivar usuarios y asignarles un rol; para el rol Veterinario se registrarán además el código de colegiado y la especialidad.</td><td>Alta</td><td>El usuario creado puede iniciar sesión con su rol; un usuario desactivado no puede iniciar sesión.</td></tr>
+<tr><td>RF-04</td><td>El sistema permitirá registrar, consultar, editar y desactivar propietarios con identificación, nombre, apellidos, teléfono, correo y dirección.</td><td>Alta</td><td>El propietario aparece en el listado; no se acepta una identificación o un correo repetidos (RN-12).</td></tr>
+<tr><td>RF-05</td><td>El sistema permitirá registrar, consultar, editar y desactivar mascotas asociadas a un propietario, con nombre, especie, raza, sexo, fecha de nacimiento, peso y color.</td><td>Alta</td><td>La mascota aparece asociada a su propietario; se rechazan fechas de nacimiento futuras y pesos fuera de rango (RN-13).</td></tr>
+<tr><td>RF-06</td><td>El sistema permitirá gestionar los servicios de la clínica (nombre, descripción, duración y precio de referencia) y el catálogo de especies.</td><td>Media</td><td>Solo los servicios activos aparecen al agendar una cita.</td></tr>
+<tr><td>RF-07</td><td>El sistema permitirá buscar y filtrar propietarios por identificación o nombre, y mascotas por nombre, especie o propietario.</td><td>Alta</td><td>Los resultados coinciden con el filtro aplicado y se muestran paginados de 10 en 10.</td></tr>
+<tr><td>RF-08</td><td>El sistema permitirá agendar una cita indicando mascota, veterinario, servicio, fecha, hora y motivo.</td><td>Alta</td><td>Si se cumplen RN-01 a RN-05, la cita se guarda en estado PROGRAMADA; si no, se muestra el motivo del rechazo y no se guarda.</td></tr>
+<tr><td>RF-09</td><td>El sistema permitirá consultar la agenda filtrando por fecha, veterinario y estado.</td><td>Alta</td><td>Se muestran solo las citas que cumplen el filtro; el veterinario ve únicamente sus propias citas.</td></tr>
+<tr><td>RF-10</td><td>El sistema permitirá confirmar una cita programada.</td><td>Alta</td><td>La cita pasa de PROGRAMADA a CONFIRMADA y el cambio queda en la bitácora.</td></tr>
+<tr><td>RF-11</td><td>El sistema permitirá reprogramar la fecha u hora de una cita programada o confirmada.</td><td>Alta</td><td>Se aplican de nuevo las validaciones de disponibilidad; la cita vuelve a PROGRAMADA y no admite más de dos reprogramaciones (RN-07).</td></tr>
+<tr><td>RF-12</td><td>El sistema permitirá cancelar una cita programada o confirmada registrando el motivo.</td><td>Alta</td><td>Sin motivo de al menos 10 caracteres no se cancela; al cancelar, la cita pasa a CANCELADA (RN-06).</td></tr>
+<tr><td>RF-13</td><td>El sistema permitirá registrar la inasistencia de una cita cuya hora ya pasó.</td><td>Media</td><td>La cita pasa a NO_ASISTIO solo si su hora de inicio ya pasó (RN-09).</td></tr>
+<tr><td>RF-14</td><td>El sistema permitirá al veterinario asignado iniciar la atención de una cita confirmada del día.</td><td>Alta</td><td>La cita pasa a EN_ATENCION y se muestra el historial de la mascota; otro veterinario no puede iniciarla.</td></tr>
+<tr><td>RF-15</td><td>El sistema permitirá registrar la atención: diagnóstico, tratamiento, peso, temperatura, observaciones y fecha de próximo control.</td><td>Alta</td><td>Sin diagnóstico no se guarda; al guardar, la cita pasa a ATENDIDA y se actualiza el peso de la mascota (RN-08).</td></tr>
+<tr><td>RF-16</td><td>El sistema permitirá consultar el historial clínico de una mascota.</td><td>Alta</td><td>Se listan todas sus atenciones en orden cronológico con su detalle.</td></tr>
+<tr><td>RF-17</td><td>El sistema registrará cada cambio de estado de una cita con el estado anterior, el nuevo, el usuario, la fecha y hora y un comentario.</td><td>Alta</td><td>El detalle de la cita muestra la bitácora completa de sus cambios.</td></tr>
+<tr><td>RF-18</td><td>El sistema mostrará un panel de indicadores: citas del día por estado, atenciones del mes, mascotas activas, porcentaje de inasistencia y los cinco servicios más solicitados.</td><td>Alta</td><td>Los valores del panel coinciden con los datos registrados en la base de datos.</td></tr>
+<tr><td>RF-19</td><td>El sistema validará los datos obligatorios, formatos, rangos y unicidad antes de guardar.</td><td>Alta</td><td>Los errores aparecen junto al campo correspondiente, sin perder lo digitado, y no se guarda información inválida.</td></tr>
+<tr><td>RF-20</td><td>El sistema mostrará mensajes de confirmación y páginas de error comprensibles.</td><td>Alta</td><td>Tras cada operación exitosa aparece una confirmación; los errores 403, 404 y 500 muestran una página amigable sin detalles técnicos.</td></tr>
+</table>
+<p class="fuente">Fuente: elaboración propia con base en los requisitos mínimos de la guía del proyecto final (Universidad Internacional San Isidro Labrador, 2026).</p>
+
+<h2>8.2 Requerimientos no funcionales</h2>
+<p class="tnum">Tabla 6</p>
+<p class="ttit">Requerimientos no funcionales</p>
+<table>
+<tr><th style="width:10%">Código</th><th style="width:17%">Categoría</th><th style="width:73%">Requerimiento verificable</th></tr>
+<tr><td>RNF-01</td><td>Seguridad</td><td>Las contraseñas se almacenan cifradas con BCrypt y nunca se muestran; las rutas se restringen por rol, de modo que un usuario sin permiso que digite una URL protegida recibe la página «Acceso denegado» (403). Las credenciales de la base de datos se leen de variables de entorno y no se suben al repositorio.</td></tr>
+<tr><td>RNF-02</td><td>Usabilidad</td><td>Todas las pantallas comparten el mismo menú según el rol, muestran el usuario conectado, tienen etiquetas en todos los campos y presentan los mensajes en español; la interfaz se adapta a pantallas desde 768 px de ancho.</td></tr>
+<tr><td>RNF-03</td><td>Rendimiento</td><td>Los listados se paginan de 10 en 10 registros y las consultas habituales responden en menos de 2 segundos con los datos de prueba en ejecución local.</td></tr>
+<tr><td>RNF-04</td><td>Disponibilidad</td><td>El sistema funciona en ejecución local durante el horario de la clínica; si la base de datos no responde, se muestra una página de error amigable sin detener la aplicación, y el script SQL y el README permiten restaurar el sistema desde cero en menos de 30 minutos.</td></tr>
+<tr><td>RNF-05</td><td>Seguridad</td><td>Los formularios incluyen protección CSRF y la sesión expira tras 30 minutos de inactividad.</td></tr>
+<tr><td>RNF-06</td><td>Confiabilidad</td><td>Las excepciones se manejan de forma centralizada; la persona usuaria nunca ve trazas de error técnicas.</td></tr>
+<tr><td>RNF-07</td><td>Integridad</td><td>La base de datos usa llaves primarias y foráneas y restricciones UNIQUE, NOT NULL y CHECK; las operaciones del proceso de citas son transaccionales.</td></tr>
+<tr><td>RNF-08</td><td>Mantenibilidad</td><td>El código se organiza en paquetes por capa (controller, service, repository, entity, dto, config, exception), con nombres descriptivos y sin lógica de negocio en los controladores.</td></tr>
+<tr><td>RNF-09</td><td>Compatibilidad</td><td>El sistema se ejecuta en Windows 10/11 con las versiones indicadas en el README y funciona en las versiones actuales de Chrome, Edge y Firefox.</td></tr>
+<tr><td>RNF-10</td><td>Trazabilidad y pruebas</td><td>Cada requerimiento se relaciona con sus pruebas en una matriz de cumplimiento, y las reglas de negocio del proceso de citas cuentan con pruebas automatizadas con JUnit 5.</td></tr>
+</table>
+<p class="fuente">Fuente: elaboración propia.</p>
+
+<h2>8.3 Reglas de negocio</h2>
+<p class="tnum">Tabla 7</p>
+<p class="ttit">Reglas de negocio iniciales</p>
+<table>
+<tr><th style="width:10%">Código</th><th style="width:90%">Regla</th></tr>
+<tr><td>RN-01</td><td>Una cita solo puede agendarse o reprogramarse para una fecha y hora posteriores al momento actual.</td></tr>
+<tr><td>RN-02</td><td>El horario de atención es de lunes a sábado, de 8:00 a 17:00. Las citas inician en intervalos de 30 minutos y deben terminar, según la duración del servicio, a más tardar a las 17:00.</td></tr>
+<tr><td>RN-03</td><td>Un veterinario no puede tener dos citas activas (PROGRAMADA, CONFIRMADA o EN_ATENCION) cuyos horarios se traslapen.</td></tr>
+<tr><td>RN-04</td><td>Una mascota no puede tener más de una cita activa en el mismo día.</td></tr>
+<tr><td>RN-05</td><td>Solo se pueden usar en una cita mascotas, propietarios, veterinarios y servicios activos.</td></tr>
+<tr><td>RN-06</td><td>Solo se cancelan citas PROGRAMADAS o CONFIRMADAS, y la cancelación exige un motivo de al menos 10 caracteres.</td></tr>
+<tr><td>RN-07</td><td>Solo se reprograman citas PROGRAMADAS o CONFIRMADAS, con un máximo de dos reprogramaciones por cita; al reprogramar, la cita vuelve a PROGRAMADA y se aplican de nuevo RN-01 a RN-04.</td></tr>
+<tr><td>RN-08</td><td>Solo el veterinario asignado inicia y registra la atención; la atención solo se registra si la cita está EN_ATENCION y el diagnóstico es obligatorio. Al guardarla, la cita pasa a ATENDIDA.</td></tr>
+<tr><td>RN-09</td><td>Una cita solo se marca como NO_ASISTIO si su hora de inicio ya pasó y su estado es PROGRAMADA o CONFIRMADA.</td></tr>
+<tr><td>RN-10</td><td>Solo se permiten las transiciones de estado de la Tabla 8; ATENDIDA, CANCELADA y NO_ASISTIO son estados finales.</td></tr>
+<tr><td>RN-11</td><td>Los registros con historial (propietarios, mascotas, usuarios y servicios) no se eliminan físicamente: se desactivan. Un propietario con mascotas activas no puede desactivarse.</td></tr>
+<tr><td>RN-12</td><td>La identificación del propietario tiene entre 9 y 12 dígitos y es única; el teléfono tiene 8 dígitos; el correo tiene un formato válido y es único.</td></tr>
+<tr><td>RN-13</td><td>La fecha de nacimiento de una mascota no puede ser futura; su peso debe ser mayor que 0 y menor o igual que 150 kg; la temperatura registrada en una atención debe estar entre 30 °C y 45 °C.</td></tr>
+<tr><td>RN-14</td><td>Una atención registrada no puede eliminarse, porque forma parte del historial clínico.</td></tr>
+<tr><td>RN-15</td><td>El nombre de usuario es único; la contraseña tiene al menos 8 caracteres con letras y números; siempre debe existir al menos un administrador activo y un usuario no puede desactivarse a sí mismo.</td></tr>
+</table>
+<p class="fuente">Fuente: elaboración propia.</p>
+
+<h2>8.4 Proceso principal: ciclo de vida de la cita</h2>
+<p>El proceso principal es la gestión de la cita veterinaria, desde que se agenda hasta que se atiende, se cancela o se registra la inasistencia. Cada cita tiene un único estado en cada momento y cada cambio queda en la bitácora (RF-17).</p>
+<p class="tnum">Tabla 8</p>
+<p class="ttit">Transiciones de estado de una cita</p>
+<table>
+<tr><th style="width:21%">Estado origen</th><th style="width:19%">Estado destino</th><th style="width:25%">Acción / rol</th><th style="width:35%">Condición</th></tr>
+<tr><td>(nueva)</td><td>PROGRAMADA</td><td>Agendar / Admin., Recep.</td><td>Cumple RN-01 a RN-05.</td></tr>
+<tr><td>PROGRAMADA</td><td>CONFIRMADA</td><td>Confirmar / Admin., Recep.</td><td>El propietario confirmó la asistencia.</td></tr>
+<tr><td>PROGRAMADA o CONFIRMADA</td><td>PROGRAMADA</td><td>Reprogramar / Admin., Recep.</td><td>Cumple RN-07.</td></tr>
+<tr><td>PROGRAMADA o CONFIRMADA</td><td>CANCELADA</td><td>Cancelar / Admin., Recep.</td><td>Cumple RN-06.</td></tr>
+<tr><td>PROGRAMADA o CONFIRMADA</td><td>NO_ASISTIO</td><td>Registrar inasistencia / Admin., Recep.</td><td>Cumple RN-09.</td></tr>
+<tr><td>CONFIRMADA</td><td>EN_ATENCION</td><td>Iniciar atención / Vet.</td><td>Es el veterinario asignado y la cita es del día.</td></tr>
+<tr><td>EN_ATENCION</td><td>ATENDIDA</td><td>Registrar atención / Vet.</td><td>Cumple RN-08.</td></tr>
+</table>
+<p class="fuente">Fuente: elaboración propia.</p>
+<p>Escenarios previstos para la demostración final:</p>
+<ul>
+<li><b>Válido 1:</b> la recepcionista agenda una cita en un horario libre y la confirma; el veterinario la inicia y registra la atención; la cita queda ATENDIDA y la atención aparece en el historial de la mascota.</li>
+<li><b>Válido 2:</b> la recepcionista reprograma una cita confirmada a otro horario libre y luego la cancela con un motivo; la bitácora muestra los tres cambios.</li>
+<li><b>Error 1:</b> se intenta agendar una cita para un veterinario en un horario ocupado; el sistema muestra «El veterinario ya tiene una cita en ese horario» y no guarda nada.</li>
+<li><b>Error 2:</b> un veterinario intenta registrar la atención de una cita que no está EN_ATENCION o que pertenece a otro veterinario; el sistema lo impide y muestra el motivo.</li>
+</ul>
+
+<!-- ======================= 9 TECNOLOGÍAS ======================= -->
+<h1>9 Tecnologías y arquitectura preliminar</h1>
+<h2>9.1 Tecnologías propuestas</h2>
+<p>Las tecnologías corresponden a las definidas por el curso. La Tabla 9 indica la herramienta elegida para cada componente y por qué es apropiada para este proyecto.</p>
+<p class="tnum">Tabla 9</p>
+<p class="ttit">Tecnologías propuestas y justificación</p>
+<table>
+<tr><th style="width:18%">Componente</th><th style="width:32%">Tecnología</th><th style="width:50%">Por qué es apropiada</th></tr>
+<tr><td>IDE</td><td>IntelliJ IDEA</td><td>Ofrece soporte integrado para Spring Boot, Maven y Git, y es el entorno en el que se presentarán las evidencias técnicas.</td></tr>
+<tr><td>Backend</td><td>Java 21 o superior, Spring Boot 3.5 y Spring MVC</td><td>Spring Boot configura automáticamente la aplicación web y Spring MVC organiza las peticiones en controladores, lo que reduce el código repetitivo (Spring, s. f.-a).</td></tr>
+<tr><td>Seguridad</td><td>Spring Security</td><td>Resuelve la autenticación por formulario, el cifrado BCrypt y la autorización por rol requeridos en RF-01, RF-02 y RNF-01 (Spring, s. f.-c).</td></tr>
+<tr><td>Frontend</td><td>HTML5, CSS3 y Thymeleaf; JavaScript solo cuando sea necesario</td><td>Thymeleaf genera las vistas en el servidor y se integra con los formularios y validaciones de Spring (The Thymeleaf Team, s. f.); HTML5 y CSS3 permiten una interfaz semántica y adaptable (Recio García, 2016).</td></tr>
+<tr><td>Persistencia</td><td>Spring Data JPA con Hibernate</td><td>Permite definir repositorios y consultas con filtros sin escribir SQL repetitivo y maneja las transacciones del proceso de citas (Spring, s. f.-b).</td></tr>
+<tr><td>Base de datos</td><td>MySQL 8 y MySQL Workbench</td><td>Motor relacional gratuito que soporta llaves foráneas, restricciones e índices necesarios para la integridad de los datos (Oracle, s. f.).</td></tr>
+<tr><td>Construcción</td><td>Maven</td><td>Administra las dependencias y estandariza la compilación, la ejecución y las pruebas.</td></tr>
+<tr><td>Control de versiones</td><td>Git y repositorio remoto en GitHub</td><td>Permite evidenciar el progreso mediante commits verificables.</td></tr>
+<tr><td>Pruebas</td><td>JUnit 5 y Spring Boot Test; casos de prueba funcionales</td><td>Permiten comprobar automáticamente las reglas de negocio y documentar los escenarios de la demostración.</td></tr>
+</table>
+<p class="fuente">Fuente: elaboración propia.</p>
+
+<h2>9.2 Arquitectura preliminar</h2>
+<p>VetCare seguirá una arquitectura en capas basada en el patrón Modelo-Vista-Controlador de Spring MVC. Cada capa tiene una responsabilidad acotada y se comunica solo con la capa contigua, lo que facilita el mantenimiento y las pruebas (Sommerville, 2011). La Figura 1 presenta el diagrama de componentes, elaborado con una notación simplificada basada en UML (Jiménez de Parga, 2021).</p>
+<p class="tnum">Figura 1</p>
+<p class="ttit">Diagrama de componentes de VetCare</p>
+<p class="fig">[[FIG1]]</p>
+<p class="fuente">Fuente: elaboración propia.</p>
+<p>El recorrido de una solicitud es el siguiente: el navegador envía la petición HTTP; Spring Security verifica que el usuario haya iniciado sesión y que su rol tenga permiso; el controlador recibe los datos del formulario y llama al servicio; el servicio aplica las reglas de negocio y usa los repositorios, que leen o guardan las entidades en MySQL mediante JDBC; por último, el controlador entrega los datos a una vista Thymeleaf, que genera la página HTML de respuesta.</p>
+<p class="tnum">Tabla 10</p>
+<p class="ttit">Capas de la arquitectura y paquetes Java</p>
+<table>
+<tr><th style="width:22%">Capa</th><th style="width:30%">Paquete</th><th style="width:48%">Responsabilidad</th></tr>
+<tr><td>Presentación</td><td>templates/ (Thymeleaf), static/css</td><td>Pantallas, formularios, mensajes y menú según el rol.</td></tr>
+<tr><td>Controladores</td><td>com.vetcare.controller</td><td>Reciben las peticiones, invocan los servicios y devuelven la vista.</td></tr>
+<tr><td>Seguridad</td><td>com.vetcare.config</td><td>Inicio y cierre de sesión, BCrypt y reglas de acceso por rol.</td></tr>
+<tr><td>Lógica de negocio</td><td>com.vetcare.service</td><td>Aplica las reglas RN-01 a RN-15 y controla las transacciones.</td></tr>
+<tr><td>Acceso a datos</td><td>com.vetcare.repository</td><td>Repositorios de Spring Data JPA con consultas y filtros.</td></tr>
+<tr><td>Modelo</td><td>com.vetcare.entity, com.vetcare.dto</td><td>Entidades JPA y objetos de formulario con validaciones.</td></tr>
+<tr><td>Manejo de errores</td><td>com.vetcare.exception</td><td>Excepciones de negocio y manejador global de errores.</td></tr>
+</table>
+<p class="fuente">Fuente: elaboración propia.</p>
+<p class="tnum">Tabla 11</p>
+<p class="ttit">Relación entre roles y componentes</p>
+<table>
+<tr><th style="width:28%">Módulo</th><th style="width:24%">Administrador</th><th style="width:24%">Recepcionista</th><th style="width:24%">Veterinario</th></tr>
+<tr><td>Usuarios</td><td>Completo</td><td>—</td><td>—</td></tr>
+<tr><td>Servicios y especies</td><td>Completo</td><td>Consulta</td><td>Consulta</td></tr>
+<tr><td>Propietarios y mascotas</td><td>Completo</td><td>Completo</td><td>Consulta</td></tr>
+<tr><td>Agenda de citas</td><td>Completo</td><td>Completo</td><td>Solo sus citas</td></tr>
+<tr><td>Atención e historial</td><td>Consulta</td><td>—</td><td>Registro y consulta</td></tr>
+<tr><td>Panel de indicadores</td><td>Completo</td><td>Resumen del día</td><td>Resumen de su día</td></tr>
+</table>
+<p class="fuente">Fuente: elaboración propia.</p>
+<p>Las entidades preliminares, que se refinarán en el diagrama entidad-relación del Proyecto 2, son: Rol, Usuario, Veterinario (perfil asociado a un usuario), Propietario, Especie, Mascota, Servicio, Cita, HistorialEstadoCita y Atencion. Un propietario tiene muchas mascotas; una mascota pertenece a una especie y tiene muchas citas; un veterinario atiende muchas citas; y una cita corresponde a un servicio, tiene muchos registros de bitácora y, como máximo, una atención.</p>
+
+<h2>9.3 Cronograma preliminar</h2>
+<p class="tnum">Tabla 12</p>
+<p class="ttit">Entregas del proyecto</p>
+<table>
+<tr><th style="width:25%">Entrega</th><th style="width:15%">Semana</th><th style="width:15%">Valor</th><th style="width:45%">Producto principal</th></tr>
+<tr><td>Proyecto 1 / Avance 1</td><td>5</td><td>10 %</td><td>Propuesta y requerimientos</td></tr>
+<tr><td>Proyecto 2 / Avance 2</td><td>9</td><td>10 %</td><td>Base de datos e interfaz</td></tr>
+<tr><td>Proyecto 3 / Final</td><td>13</td><td>40 %</td><td>Sistema funcional y socialización</td></tr>
+</table>
+<p class="fuente">Fuente: Universidad Internacional San Isidro Labrador (2026).</p>
+<p class="tnum">Tabla 13</p>
+<p class="ttit">Cronograma individual por semana</p>
+<table>
+<tr><th style="width:12%">Semana</th><th style="width:63%">Actividades</th><th style="width:25%">Entregable</th></tr>
+<tr><td>1</td><td>Estudio de los lineamientos y selección del caso.</td><td>—</td></tr>
+<tr><td>2</td><td>Análisis del problema, de los usuarios y del proceso actual.</td><td>—</td></tr>
+<tr><td>3</td><td>Redacción de objetivos, alcance, requerimientos y reglas de negocio.</td><td>—</td></tr>
+<tr><td>4</td><td>Revisión previa del Proyecto 1 con la docente y ajustes.</td><td>Borrador</td></tr>
+<tr><td>5</td><td>Corrección final y entrega de la propuesta.</td><td><b>Proyecto 1</b></td></tr>
+<tr><td>6</td><td>Diagrama entidad-relación, modelo relacional, diccionario de datos y normalización.</td><td>—</td></tr>
+<tr><td>7</td><td>Script SQL y datos de prueba; proyecto Spring Boot, conexión con MySQL y repositorio Git.</td><td>—</td></tr>
+<tr><td>8</td><td>Mapa de navegación, prototipo de pantallas y guía visual; revisión previa del Proyecto 2.</td><td>Borrador</td></tr>
+<tr><td>9</td><td>Matriz de correcciones y entrega del avance.</td><td><b>Proyecto 2</b></td></tr>
+<tr><td>10</td><td>Autenticación, roles y módulos de usuarios, propietarios, mascotas y servicios.</td><td>—</td></tr>
+<tr><td>11</td><td>Proceso de citas, atención, bitácora, validaciones, panel de indicadores y pruebas automatizadas.</td><td>—</td></tr>
+<tr><td>12</td><td>Plan de pruebas, README, manuales, matriz de cumplimiento y video; revisión previa.</td><td>Borrador</td></tr>
+<tr><td>13</td><td>Entrega final, presentación y defensa con demostración.</td><td><b>Proyecto 3</b></td></tr>
+</table>
+<p class="fuente">Fuente: elaboración propia con base en el cronograma de la guía del proyecto final.</p>
+
+<h2>Lista de comprobación del Proyecto 1</h2>
+<ul>
+<li>☑ El problema está delimitado (sección 2).</li>
+<li>☑ Los objetivos se pueden comprobar (Tabla 2).</li>
+<li>☑ Los requisitos son claros y numerados (Tablas 5, 6 y 7).</li>
+<li>☑ Los roles coinciden con las funciones (Tablas 4 y 11).</li>
+<li>☑ El alcance es viable para el cuatrimestre (sección 5 y Tabla 13).</li>
+<li>☑ Incluí fuentes (Referencias).</li>
+</ul>
+
+<!-- ======================= IA ======================= -->
+<h1>Declaración del uso de inteligencia artificial</h1>
+<p>En la elaboración de este documento se utilizó la herramienta de inteligencia artificial Claude (Anthropic, 2026) como asistente para proponer la estructura del documento, redactar borradores de las secciones y sugerir requerimientos, reglas de negocio y la arquitectura preliminar a partir de la guía del curso. Todo el contenido fue revisado, ajustado y validado por el estudiante, quien es responsable de su exactitud y puede explicarlo. La herramienta no sustituyó la toma de decisiones del proyecto. Su uso se seguirá declarando, actualizado, en cada entrega.</p>
+
+<!-- ======================= REFERENCIAS ======================= -->
+<h1>Referencias</h1>
+<p class="ref">Anthropic. (2026). <i>Claude</i> [Modelo de lenguaje de inteligencia artificial]. https://claude.ai</p>
+<p class="ref">Jiménez de Parga, C. (2021). <i>UML: arquitectura de aplicaciones en Java, C++ y Python</i> (2.ª ed.). RA-MA Editorial.</p>
+<p class="ref">Oracle. (s. f.). <i>MySQL 8.0 reference manual</i>. https://dev.mysql.com/doc/refman/8.0/en/</p>
+<p class="ref">Ortega Candel, J. M. (2019). <i>Seguridad en aplicaciones web Java</i>. Ediciones de la U.</p>
+<p class="ref">Recio García, J. A. (2016). <i>HTML5, CSS3 y JQuery: curso práctico</i>. RA-MA Editorial.</p>
+<p class="ref">Sommerville, I. (2011). <i>Ingeniería de software</i> (9.ª ed.). Pearson Educación.</p>
+<p class="ref">Spring. (s. f.-a). <i>Spring Boot reference documentation</i>. https://docs.spring.io/spring-boot/</p>
+<p class="ref">Spring. (s. f.-b). <i>Spring Data JPA reference documentation</i>. https://docs.spring.io/spring-data/jpa/reference/</p>
+<p class="ref">Spring. (s. f.-c). <i>Spring Security reference</i>. https://docs.spring.io/spring-security/reference/</p>
+<p class="ref">The Thymeleaf Team. (s. f.). <i>Tutorial: Using Thymeleaf</i>. https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html</p>
+<p class="ref">Universidad Internacional San Isidro Labrador. (2026). <i>Proyecto final ISB-32 Programación Avanzada: guía e instrucciones para estudiantes</i>.</p>
+
+</body>
+</html>
