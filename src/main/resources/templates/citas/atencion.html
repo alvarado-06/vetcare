@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Registrar atención')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('citas')}"></nav>
+  <main class="principal">
+    <div class="migas"><a th:href="@{/citas/{id}(id=${cita.id})}">Cita</a> / Atención</div>
+    <div class="titulo-acciones">
+      <div>
+        <h1 th:text="|Atención de ${cita.mascota.nombre}|">Atención</h1>
+        <p class="sub" th:text="|${cita.mascota.especie.nombre} · ${cita.mascota.raza.nombre} · ${cita.mascota.sexoTexto} · ${cita.mascota.edadTexto} · propietario: ${cita.mascota.propietario.nombreCompleto}|">datos</p>
+      </div>
+      <span th:replace="~{fragments/layout :: estado(${cita.estado})}"></span>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <div class="dos-columnas">
+      <!-- RF-15 y RN-08: diagnóstico obligatorio; peso y temperatura dentro de rango (RN-13) -->
+      <form class="tarjeta" th:action="@{/citas/{id}/atencion(id=${cita.id})}" th:object="${form}" method="post" novalidate>
+        <h2 style="margin-top:0">Registro de la consulta</h2>
+        <p class="ayuda" th:text="|Motivo: ${cita.motivo}|">Motivo</p>
+        <div class="formulario">
+          <div class="campo ancho" th:classappend="${#fields.hasErrors('diagnostico')} ? 'con-error'">
+            <label for="diagnostico">Diagnóstico <span class="req">*</span></label>
+            <textarea th:field="*{diagnostico}" maxlength="500" th:attr="aria-invalid=${#fields.hasErrors('diagnostico')}"></textarea>
+            <span class="mensaje-campo" th:if="${#fields.hasErrors('diagnostico')}" th:errors="*{diagnostico}">Error</span>
+          </div>
+          <div class="campo ancho" th:classappend="${#fields.hasErrors('tratamiento')} ? 'con-error'">
+            <label for="tratamiento">Tratamiento</label>
+            <textarea th:field="*{tratamiento}" maxlength="500"></textarea>
+            <span class="mensaje-campo" th:if="${#fields.hasErrors('tratamiento')}" th:errors="*{tratamiento}">Error</span>
+          </div>
+          <div class="campo" th:classappend="${#fields.hasErrors('pesoKg')} ? 'con-error'">
+            <label for="pesoKg">Peso (kg) <span class="req">*</span></label>
+            <input type="number" step="0.01" min="0.01" max="150" th:field="*{pesoKg}" th:attr="aria-invalid=${#fields.hasErrors('pesoKg')}">
+            <span class="mensaje-campo" th:if="${#fields.hasErrors('pesoKg')}" th:errors="*{pesoKg}">Error</span>
+          </div>
+          <div class="campo" th:classappend="${#fields.hasErrors('temperaturaC')} ? 'con-error'">
+            <label for="temperaturaC">Temperatura (°C) <span class="req">*</span></label>
+            <input type="number" step="0.1" min="30" max="45" th:field="*{temperaturaC}" th:attr="aria-invalid=${#fields.hasErrors('temperaturaC')}">
+            <span class="mensaje-campo" th:if="${#fields.hasErrors('temperaturaC')}" th:errors="*{temperaturaC}">Error</span>
+          </div>
+          <div class="campo ancho" th:classappend="${#fields.hasErrors('observaciones')} ? 'con-error'">
+            <label for="observaciones">Observaciones</label>
+            <textarea th:field="*{observaciones}" maxlength="500"></textarea>
+            <span class="mensaje-campo" th:if="${#fields.hasErrors('observaciones')}" th:errors="*{observaciones}">Error</span>
+          </div>
+          <div class="campo" th:classappend="${#fields.hasErrors('fechaProximoControl')} ? 'con-error'">
+            <label for="fechaProximoControl">Próximo control</label>
+            <input type="date" th:field="*{fechaProximoControl}">
+            <span class="mensaje-campo" th:if="${#fields.hasErrors('fechaProximoControl')}" th:errors="*{fechaProximoControl}">Error</span>
+          </div>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="btn btn-principal">Guardar atención</button>
+          <a class="btn btn-secundario" th:href="@{/citas/{id}(id=${cita.id})}">Volver</a>
+        </div>
+      </form>
+
+      <!-- RF-14: al iniciar la atención se muestra el historial de la mascota -->
+      <section class="tarjeta" aria-labelledby="t-historial">
+        <h2 id="t-historial" style="margin-top:0">Historial clínico</h2>
+        <ol class="linea-tiempo" th:unless="${#lists.isEmpty(historial)}">
+          <li th:each="a : ${historial}">
+            <div class="meta" th:text="|${#temporals.format(a.cita.fechaHoraInicio, 'dd/MM/yyyy')} · ${a.cita.servicio.nombre}|">fecha</div>
+            <div><strong th:text="${a.diagnostico}">Diagnóstico</strong></div>
+            <div th:if="${a.tratamiento}" th:text="${a.tratamiento}">Tratamiento</div>
+            <div class="meta" th:text="|${a.pesoKg} kg · ${a.temperaturaC} °C|">signos</div>
+          </li>
+        </ol>
+        <p class="vacio" th:if="${#lists.isEmpty(historial)}">Primera consulta: no hay atenciones anteriores.</p>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

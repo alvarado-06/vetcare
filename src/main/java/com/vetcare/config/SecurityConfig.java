@@ -26,8 +26,8 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/login", "/css/**", "/img/**", "/error", "/acceso-denegado").permitAll()
-                // Administración: usuarios y estado de la base de datos
-                .requestMatchers("/usuarios/**", "/sistema/**").hasRole(ADMIN)
+                // Administración: usuarios, especies y estado de la base de datos
+                .requestMatchers("/usuarios/**", "/sistema/**", "/especies/**").hasRole(ADMIN)
                 // Servicios y especies: el administrador gestiona; los demás consultan
                 .requestMatchers(HttpMethod.GET, "/servicios").hasAnyRole(ADMIN, RECEP, VET)
                 .requestMatchers("/servicios/**").hasRole(ADMIN)
@@ -38,8 +38,11 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/propietarios", "/propietarios/{id}", "/mascotas", "/mascotas/{id}")
                     .hasAnyRole(ADMIN, RECEP, VET)
                 .requestMatchers("/propietarios/**", "/mascotas/**").hasAnyRole(ADMIN, RECEP)
-                // Agenda: agendar y cambiar estados es de administración y recepción
-                .requestMatchers("/citas/nueva").hasAnyRole(ADMIN, RECEP)
+                // Agenda (Tabla 8): agendar y cambiar estados es de administración y recepción;
+                // iniciar y registrar la atención, solo del veterinario (RN-08)
+                .requestMatchers("/citas/nueva", "/citas/*/confirmar", "/citas/*/reprogramar",
+                                 "/citas/*/cancelar", "/citas/*/no-asistio").hasAnyRole(ADMIN, RECEP)
+                .requestMatchers("/citas/*/iniciar", "/citas/*/atencion").hasRole(VET)
                 .requestMatchers(HttpMethod.GET, "/citas", "/citas/{id}").hasAnyRole(ADMIN, RECEP, VET)
                 .anyRequest().authenticated())
             .formLogin(form -> form

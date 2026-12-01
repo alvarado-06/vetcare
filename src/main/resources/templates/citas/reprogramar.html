@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reprogramar cita')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('citas')}"></nav>
+  <main class="principal">
+    <div class="migas"><a th:href="@{/citas/{id}(id=${cita.id})}">Cita</a> / Reprogramar</div>
+    <h1 th:text="|Reprogramar la cita de ${cita.mascota.nombre}|">Reprogramar</h1>
+    <p class="sub" th:text="|Actual: ${#temporals.format(cita.fechaHoraInicio, 'EEEE d ''de'' MMMM, HH:mm')} con ${cita.veterinario.nombreCompleto} · reprogramaciones usadas: ${cita.reprogramaciones} de 2|">actual</p>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <!-- RF-11 y RN-07: se aplican de nuevo RN-01 a RN-04 y la cita vuelve a Programada -->
+    <form class="tarjeta" th:action="@{/citas/{id}/reprogramar(id=${cita.id})}" th:object="${form}" method="post" novalidate>
+      <div class="formulario">
+        <div class="campo" th:classappend="${#fields.hasErrors('fecha')} ? 'con-error'">
+          <label for="fecha">Nueva fecha <span class="req">*</span></label>
+          <input type="date" th:field="*{fecha}" th:attr="aria-invalid=${#fields.hasErrors('fecha')}">
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('hora')} ? 'con-error'">
+          <label for="hora">Nueva hora <span class="req">*</span></label>
+          <select th:field="*{hora}" th:attr="aria-invalid=${#fields.hasErrors('hora')}">
+            <option value="">Seleccione…</option>
+            <option th:each="h : ${horas}" th:value="${#temporals.format(h, 'HH:mm')}" th:text="${#temporals.format(h, 'HH:mm')}">08:00</option>
+          </select>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('hora')}" th:errors="*{hora}">Error</span>
+        </div>
+        <div class="campo ancho" th:classappend="${#fields.hasErrors('comentario')} ? 'con-error'">
+          <label for="comentario">Comentario (opcional)</label>
+          <input type="text" th:field="*{comentario}" maxlength="150" placeholder="Ej.: el propietario pidió la tarde">
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('comentario')}" th:errors="*{comentario}">Error</span>
+        </div>
+      </div>
+      <div class="acciones">
+        <button type="submit" class="btn btn-principal">Reprogramar</button>
+        <a class="btn btn-secundario" th:href="@{/citas/{id}(id=${cita.id})}">Volver</a>
+      </div>
+    </form>
+  </main>
+</div>
+</body>
+</html>

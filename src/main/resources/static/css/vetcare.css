@@ -121,6 +121,11 @@ input:focus, select:focus, textarea:focus { border-color: var(--vc-acento); }
 .mensaje-campo { color: var(--vc-error-texto); font-size: .85rem; }
 .ayuda { color: var(--vc-texto-2); font-size: .82rem; }
 .acciones { display: flex; gap: .6rem; margin-top: 1.25rem; flex-wrap: wrap; }
+.cancelar-cita { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--vc-borde); display: grid; gap: .6rem; max-width: 640px; }
+.cancelar-cita .btn { justify-self: start; }
+.en-linea { display: flex; gap: .5rem; align-items: center; margin: 0; }
+.en-linea input { width: auto; flex: 1; min-width: 140px; }
+.etiqueta-gris { color: var(--vc-texto-2); font-size: .85rem; }
 .filtros { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; margin-bottom: 1rem; }
 .filtros .campo { min-width: 170px; }
 

@@ -29,10 +29,32 @@
       </dl>
     </section>
 
-    <div class="alerta alerta-aviso" role="note" th:unless="${cita.estado.esFinal()}">
-      <span class="icono" aria-hidden="true">!</span>
-      <span>Las acciones de confirmar, reprogramar, cancelar, registrar inasistencia e iniciar la atención (Tabla 8) se implementan en el Proyecto 3.</span>
-    </div>
+    <!-- Acciones permitidas según el estado y el rol (Tabla 8). El servidor vuelve a validar cada una. -->
+    <section class="tarjeta" th:if="${acciones.alguna()}" aria-labelledby="t-acciones">
+      <h2 id="t-acciones" style="margin-top:0">Acciones</h2>
+      <div class="acciones" style="margin-top:0">
+        <form th:if="${acciones.confirmar}" th:action="@{/citas/{id}/confirmar(id=${cita.id})}" method="post" style="margin:0">
+          <button type="submit" class="btn btn-principal">Confirmar asistencia</button>
+        </form>
+        <a th:if="${acciones.reprogramar}" class="btn btn-secundario" th:href="@{/citas/{id}/reprogramar(id=${cita.id})}">Reprogramar</a>
+        <form th:if="${acciones.noAsistio}" th:action="@{/citas/{id}/no-asistio(id=${cita.id})}" method="post" style="margin:0">
+          <button type="submit" class="btn btn-secundario">Registrar inasistencia</button>
+        </form>
+        <form th:if="${acciones.iniciar}" th:action="@{/citas/{id}/iniciar(id=${cita.id})}" method="post" style="margin:0">
+          <button type="submit" class="btn btn-principal">Iniciar atención</button>
+        </form>
+        <a th:if="${acciones.registrarAtencion}" class="btn btn-principal" th:href="@{/citas/{id}/atencion(id=${cita.id})}">Registrar atención</a>
+      </div>
+      <form th:if="${acciones.cancelar}" th:action="@{/citas/{id}/cancelar(id=${cita.id})}" method="post" class="cancelar-cita">
+        <div class="campo">
+          <label for="motivo">Motivo de la cancelación <span class="req">*</span></label>
+          <textarea id="motivo" name="motivo" maxlength="200" minlength="10" required
+                    th:text="${motivoCancelacion}" aria-describedby="ayuda-motivo"></textarea>
+          <span class="ayuda" id="ayuda-motivo">Al menos 10 caracteres (RN-06). La cancelación no se puede deshacer.</span>
+        </div>
+        <button type="submit" class="btn btn-peligro">Cancelar cita</button>
+      </form>
+    </section>
 
     <section class="tarjeta" th:if="${atencion != null}">
       <h2 style="margin-top:0">Atención registrada</h2>

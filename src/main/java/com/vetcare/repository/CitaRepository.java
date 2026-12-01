@@ -80,6 +80,10 @@ public interface CitaRepository extends JpaRepository<Cita, Integer> {
 
     long countByEstado(EstadoCita estado);
 
+    long countByMascotaIdAndEstadoIn(Integer idMascota, Collection<EstadoCita> estados);
+
+    long countByVeterinarioIdAndEstadoIn(Integer idVeterinario, Collection<EstadoCita> estados);
+
     @Query("select count(c) from Cita c where c.estado in :estados")
     long contarEnEstados(@Param("estados") Collection<EstadoCita> estados);
 }
