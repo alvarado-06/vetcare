@@ -10,4 +10,6 @@ public interface ServicioRepository extends JpaRepository<Servicio, Short> {
 
     /** RF-06: solo los servicios activos aparecen al agendar. */
     List<Servicio> findByActivoTrueOrderByNombre();
+
+    boolean existsByNombreIgnoreCaseAndIdNot(String nombre, Short id);
 }

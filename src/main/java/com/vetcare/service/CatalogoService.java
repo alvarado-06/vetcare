@@ -1,14 +1,9 @@
 package com.vetcare.service;
 
-import com.vetcare.entity.Mascota;
-import com.vetcare.entity.Servicio;
-import com.vetcare.entity.Usuario;
-import com.vetcare.entity.Veterinario;
-import com.vetcare.repository.MascotaRepository;
-import com.vetcare.repository.ServicioRepository;
-import com.vetcare.repository.UsuarioRepository;
-import com.vetcare.repository.VeterinarioRepository;
+import com.vetcare.entity.*;
+import com.vetcare.repository.*;
 import java.util.List;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,13 +16,21 @@ public class CatalogoService {
     private final VeterinarioRepository veterinarios;
     private final MascotaRepository mascotas;
     private final UsuarioRepository usuarios;
+    private final PropietarioRepository propietarios;
+    private final RazaRepository razas;
+    private final AtencionRepository atenciones;
 
     public CatalogoService(ServicioRepository servicios, VeterinarioRepository veterinarios,
-                           MascotaRepository mascotas, UsuarioRepository usuarios) {
+                           MascotaRepository mascotas, UsuarioRepository usuarios,
+                           PropietarioRepository propietarios, RazaRepository razas,
+                           AtencionRepository atenciones) {
         this.servicios = servicios;
         this.veterinarios = veterinarios;
         this.mascotas = mascotas;
         this.usuarios = usuarios;
+        this.propietarios = propietarios;
+        this.razas = razas;
+        this.atenciones = atenciones;
     }
 
     public List<Servicio> todosLosServicios() {
@@ -52,5 +55,17 @@ public class CatalogoService {
 
     public List<Usuario> usuarios() {
         return usuarios.findAllByOrderByActivoDescNombreAsc();
+    }
+
+    public List<Propietario> propietarios() {
+        return propietarios.findAll(Sort.by("apellidos", "nombre"));
+    }
+
+    public List<Raza> razasActivas() {
+        return razas.activas();
+    }
+
+    public List<Atencion> historialDeMascota(Integer idMascota) {
+        return atenciones.historialDeMascota(idMascota);
     }
 }

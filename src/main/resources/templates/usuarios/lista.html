@@ -6,11 +6,17 @@
 <div class="contenedor">
   <nav th:replace="~{fragments/layout :: menu('usuarios')}"></nav>
   <main class="principal">
-    <h1>Usuarios del sistema</h1>
-    <p class="sub">Personal con acceso a VetCare. Las contraseñas se guardan cifradas con BCrypt y nunca se muestran.</p>
+    <div class="titulo-acciones">
+      <div>
+        <h1>Usuarios del sistema</h1>
+        <p class="sub">Personal con acceso a VetCare. Las contraseñas se guardan cifradas con BCrypt y nunca se muestran.</p>
+      </div>
+      <a class="btn btn-principal" th:href="@{/usuarios/nuevo}">+ Nuevo usuario</a>
+    </div>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
     <div class="tabla-envoltura">
       <table>
-        <thead><tr><th>Usuario</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th></tr></thead>
+        <thead><tr><th>Usuario</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr></thead>
         <tbody>
           <tr th:each="u : ${usuarios}" th:classappend="${!u.activo} ? 'inactivo'">
             <td th:text="${u.nombreUsuario}">admin</td>
@@ -18,6 +24,16 @@
             <td th:text="${u.correo}">correo</td>
             <td th:text="${u.rol.etiqueta}">Rol</td>
             <td><span th:class="${u.activo} ? 'activo-si' : 'activo-no'" th:text="${u.activo} ? 'Activo' : 'Inactivo'">Activo</span></td>
+            <td>
+              <div class="en-linea">
+                <a class="btn btn-secundario btn-chico" th:href="@{/usuarios/{id}/editar(id=${u.id})}">Editar</a>
+                <form th:unless="${u.id == usuarioActual.id}" th:action="@{/usuarios/{id}/estado(id=${u.id})}" method="post" style="margin:0">
+                  <input type="hidden" name="activo" th:value="${!u.activo}">
+                  <button type="submit" class="btn btn-secundario btn-chico" th:text="${u.activo} ? 'Desactivar' : 'Activar'">Desactivar</button>
+                </form>
+                <span th:if="${u.id == usuarioActual.id}" class="etiqueta-gris">(usted)</span>
+              </div>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -26,12 +42,13 @@
     <h2>Perfiles de veterinario</h2>
     <div class="tabla-envoltura">
       <table>
-        <thead><tr><th>Veterinario</th><th>Código de colegiado</th><th>Especialidad</th></tr></thead>
+        <thead><tr><th>Veterinario</th><th>Código de colegiado</th><th>Especialidad</th><th>Estado</th></tr></thead>
         <tbody>
-          <tr th:each="v : ${veterinarios}">
+          <tr th:each="v : ${veterinarios}" th:classappend="${!v.activo} ? 'inactivo'">
             <td th:text="${v.nombreCompleto}">Vet</td>
             <td th:text="${v.codigoColegiado}">MV-0000</td>
             <td th:text="${v.especialidad}">Medicina general</td>
+            <td><span th:class="${v.activo} ? 'activo-si' : 'activo-no'" th:text="${v.activo} ? 'Activo' : 'Inactivo'">Activo</span></td>
           </tr>
         </tbody>
       </table>

@@ -12,4 +12,6 @@ public interface VeterinarioRepository extends JpaRepository<Veterinario, Intege
 
     @Query("select v from Veterinario v where v.usuario.activo = true order by v.usuario.nombre")
     List<Veterinario> findActivos();
+
+    boolean existsByCodigoColegiadoIgnoreCaseAndUsuarioIdNot(String codigo, Integer idUsuario);
 }

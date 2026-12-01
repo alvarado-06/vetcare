@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${form.id == null} ? 'Nueva mascota' : 'Editar mascota')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('mascotas')}"></nav>
+  <main class="principal">
+    <div class="migas"><a th:href="@{/mascotas}">Mascotas</a> / <span th:text="${form.id == null} ? 'Nueva' : 'Editar'">Nueva</span></div>
+    <h1 th:text="${form.id == null} ? 'Nueva mascota' : 'Editar mascota'">Nueva mascota</h1>
+    <p class="sub">Los campos con <span class="req">*</span> son obligatorios.</p>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <!-- RF-05 y RN-13 -->
+    <form class="tarjeta" th:action="@{/mascotas/guardar}" th:object="${form}" method="post" novalidate>
+      <input type="hidden" th:field="*{id}">
+      <div class="formulario">
+        <div class="campo ancho" th:classappend="${#fields.hasErrors('idPropietario')} ? 'con-error'">
+          <label for="idPropietario">Propietario <span class="req">*</span></label>
+          <select th:field="*{idPropietario}" th:attr="aria-invalid=${#fields.hasErrors('idPropietario')}">
+            <option value="">Seleccione…</option>
+            <option th:each="p : ${propietarios}" th:value="${p.id}"
+                    th:text="|${p.apellidos}, ${p.nombre} · ${p.identificacion}${p.activo ? '' : ' (inactivo)'}|">Dueño</option>
+          </select>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('idPropietario')}" th:errors="*{idPropietario}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('nombre')} ? 'con-error'">
+          <label for="nombre">Nombre <span class="req">*</span></label>
+          <input type="text" th:field="*{nombre}" maxlength="40" th:attr="aria-invalid=${#fields.hasErrors('nombre')}">
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('idRaza')} ? 'con-error'">
+          <label for="idRaza">Especie y raza <span class="req">*</span></label>
+          <select th:field="*{idRaza}" th:attr="aria-invalid=${#fields.hasErrors('idRaza')}">
+            <option value="">Seleccione…</option>
+            <option th:each="r : ${razas}" th:value="${r.id}" th:text="|${r.especie.nombre} · ${r.nombre}|">Perro · Labrador</option>
+          </select>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('idRaza')}" th:errors="*{idRaza}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('sexo')} ? 'con-error'">
+          <label for="sexo">Sexo <span class="req">*</span></label>
+          <select th:field="*{sexo}" th:attr="aria-invalid=${#fields.hasErrors('sexo')}">
+            <option value="">Seleccione…</option>
+            <option value="M">Macho</option>
+            <option value="H">Hembra</option>
+          </select>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('sexo')}" th:errors="*{sexo}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('fechaNacimiento')} ? 'con-error'">
+          <label for="fechaNacimiento">Fecha de nacimiento</label>
+          <input type="date" th:field="*{fechaNacimiento}" th:attr="max=${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}">
+          <span class="ayuda">Déjela vacía si se desconoce. No puede ser futura.</span>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('fechaNacimiento')}" th:errors="*{fechaNacimiento}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('pesoKg')} ? 'con-error'">
+          <label for="pesoKg">Peso (kg) <span class="req">*</span></label>
+          <input type="number" step="0.01" min="0.01" max="150" th:field="*{pesoKg}" th:attr="aria-invalid=${#fields.hasErrors('pesoKg')}">
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('pesoKg')}" th:errors="*{pesoKg}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('color')} ? 'con-error'">
+          <label for="color">Color <span class="req">*</span></label>
+          <input type="text" th:field="*{color}" maxlength="40" th:attr="aria-invalid=${#fields.hasErrors('color')}">
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('color')}" th:errors="*{color}">Error</span>
+        </div>
+      </div>
+      <div class="acciones">
+        <button type="submit" class="btn btn-principal">Guardar mascota</button>
+        <a class="btn btn-secundario" th:href="${form.id == null} ? @{/mascotas} : @{/mascotas/{id}(id=${form.id})}">Cancelar</a>
+      </div>
+    </form>
+  </main>
+</div>
+</body>
+</html>

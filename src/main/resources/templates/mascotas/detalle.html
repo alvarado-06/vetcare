@@ -12,8 +12,15 @@
         <h1 th:text="|Expediente de ${mascota.nombre}|">Expediente</h1>
         <p class="sub" th:text="|${mascota.especie.nombre} · ${mascota.raza.nombre} · ${mascota.sexoTexto}|">Perro</p>
       </div>
-      <a sec:authorize="hasAnyRole('ADMINISTRADOR','RECEPCIONISTA')" th:if="${mascota.activo}" class="btn btn-principal"
-         th:href="@{/citas/nueva(mascota=${mascota.id})}">+ Agendar cita</a>
+      <div class="acciones" style="margin-top:0" sec:authorize="hasAnyRole('ADMINISTRADOR','RECEPCIONISTA')">
+        <a th:if="${mascota.activo}" class="btn btn-principal" th:href="@{/citas/nueva(mascota=${mascota.id})}">+ Agendar cita</a>
+        <a class="btn btn-secundario" th:href="@{/mascotas/{id}/editar(id=${mascota.id})}">Editar</a>
+        <form th:action="@{/mascotas/{id}/estado(id=${mascota.id})}" method="post" style="margin:0">
+          <input type="hidden" name="activo" th:value="${!mascota.activo}">
+          <button type="submit" th:class="${mascota.activo} ? 'btn btn-peligro' : 'btn btn-secundario'"
+                  th:text="${mascota.activo} ? 'Desactivar' : 'Activar'">Desactivar</button>
+        </form>
+      </div>
     </div>
     <div th:replace="~{fragments/layout :: mensajes}"></div>
 

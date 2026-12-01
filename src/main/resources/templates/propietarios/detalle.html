@@ -33,7 +33,11 @@
       </dl>
     </section>
 
-    <h2>Mascotas</h2>
+    <div class="titulo-acciones" style="align-items:center">
+      <h2>Mascotas</h2>
+      <a sec:authorize="hasAnyRole('ADMINISTRADOR','RECEPCIONISTA')" th:if="${propietario.activo}"
+         class="btn btn-secundario btn-chico" th:href="@{/mascotas/nueva(propietario=${propietario.id})}">+ Registrar mascota</a>
+    </div>
     <div class="tabla-envoltura">
       <table>
         <thead><tr><th>Nombre</th><th>Especie y raza</th><th>Sexo</th><th>Edad</th><th>Peso</th><th>Estado</th><th></th></tr></thead>

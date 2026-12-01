@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/layout :: head('Mascotas')}"></head>
 <body>
 <header th:replace="~{fragments/layout :: encabezado}"></header>
 <div class="contenedor">
   <nav th:replace="~{fragments/layout :: menu('mascotas')}"></nav>
   <main class="principal">
-    <h1>Mascotas</h1>
-    <p class="sub">Pacientes de la clínica. Abra el expediente para ver su historial clínico.</p>
+    <div class="titulo-acciones">
+      <div><h1>Mascotas</h1><p class="sub">Pacientes de la clínica. Abra el expediente para ver su historial clínico.</p></div>
+      <a sec:authorize="hasAnyRole('ADMINISTRADOR','RECEPCIONISTA')" class="btn btn-principal" th:href="@{/mascotas/nueva}">+ Nueva mascota</a>
+    </div>
     <div th:replace="~{fragments/layout :: mensajes}"></div>
 
     <form class="filtros" method="get" th:action="@{/mascotas}" role="search">

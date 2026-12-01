@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${form.id == null} ? 'Nuevo usuario' : 'Editar usuario')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('usuarios')}"></nav>
+  <main class="principal">
+    <div class="migas"><a th:href="@{/usuarios}">Usuarios</a> / <span th:text="${form.id == null} ? 'Nuevo' : 'Editar'">Nuevo</span></div>
+    <h1 th:text="${form.id == null} ? 'Nuevo usuario' : 'Editar usuario'">Nuevo usuario</h1>
+    <p class="sub">Los campos con <span class="req">*</span> son obligatorios.</p>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <!-- RF-03 y RN-15 -->
+    <form class="tarjeta" th:action="@{/usuarios/guardar}" th:object="${form}" method="post" novalidate autocomplete="off">
+      <input type="hidden" th:field="*{id}">
+      <div class="formulario">
+        <div class="campo" th:classappend="${#fields.hasErrors('nombreUsuario')} ? 'con-error'">
+          <label for="nombreUsuario">Nombre de usuario <span class="req">*</span></label>
+          <input type="text" th:field="*{nombreUsuario}" maxlength="30" autocomplete="off" th:attr="aria-invalid=${#fields.hasErrors('nombreUsuario')}">
+          <span class="ayuda">Minúsculas, números, punto o guion bajo. Ej.: mquesada</span>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('nombreUsuario')}" th:errors="*{nombreUsuario}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('idRol')} ? 'con-error'">
+          <label for="idRol">Rol <span class="req">*</span></label>
+          <select th:field="*{idRol}" th:attr="aria-invalid=${#fields.hasErrors('idRol')}">
+            <option value="">Seleccione…</option>
+            <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.etiqueta}">Rol</option>
+          </select>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('idRol')}" th:errors="*{idRol}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('nombre')} ? 'con-error'">
+          <label for="nombre">Nombre <span class="req">*</span></label>
+          <input type="text" th:field="*{nombre}" maxlength="60" th:attr="aria-invalid=${#fields.hasErrors('nombre')}">
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('apellidos')} ? 'con-error'">
+          <label for="apellidos">Apellidos <span class="req">*</span></label>
+          <input type="text" th:field="*{apellidos}" maxlength="80" th:attr="aria-invalid=${#fields.hasErrors('apellidos')}">
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('apellidos')}" th:errors="*{apellidos}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('correo')} ? 'con-error'">
+          <label for="correo">Correo <span class="req">*</span></label>
+          <input type="email" th:field="*{correo}" maxlength="120" th:attr="aria-invalid=${#fields.hasErrors('correo')}">
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}">Error</span>
+        </div>
+        <div class="campo" th:classappend="${#fields.hasErrors('contrasena')} ? 'con-error'">
+          <label for="contrasena">Contraseña <span class="req" th:if="${form.id == null}">*</span></label>
+          <input type="password" th:field="*{contrasena}" autocomplete="new-password" th:attr="aria-invalid=${#fields.hasErrors('contrasena')}">
+          <span class="ayuda" th:text="${form.id == null} ? 'Al menos 8 caracteres, con letras y números.' : 'Déjela vacía para conservar la actual.'">ayuda</span>
+          <span class="mensaje-campo" th:if="${#fields.hasErrors('contrasena')}" th:errors="*{contrasena}">Error</span>
+        </div>
+      </div>
+
+      <fieldset class="tarjeta" style="margin:1.25rem 0 0">
+        <legend><strong>Solo para el rol Veterinario</strong></legend>
+        <div class="formulario">
+          <div class="campo" th:classappend="${#fields.hasErrors('codigoColegiado')} ? 'con-error'">
+            <label for="codigoColegiado">Código de colegiado</label>
+            <input type="text" th:field="*{codigoColegiado}" maxlength="15" placeholder="Ej.: MV-1234">
+            <span class="mensaje-campo" th:if="${#fields.hasErrors('codigoColegiado')}" th:errors="*{codigoColegiado}">Error</span>
+          </div>
+          <div class="campo" th:classappend="${#fields.hasErrors('especialidad')} ? 'con-error'">
+            <label for="especialidad">Especialidad</label>
+            <input type="text" th:field="*{especialidad}" maxlength="60" placeholder="Ej.: Medicina general">
+            <span class="mensaje-campo" th:if="${#fields.hasErrors('especialidad')}" th:errors="*{especialidad}">Error</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="acciones">
+        <button type="submit" class="btn btn-principal">Guardar usuario</button>
+        <a class="btn btn-secundario" th:href="@{/usuarios}">Cancelar</a>
+      </div>
+    </form>
+  </main>
+</div>
+</body>
+</html>

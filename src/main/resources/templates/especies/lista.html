@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Especies y razas')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: encabezado}"></header>
+<div class="contenedor">
+  <nav th:replace="~{fragments/layout :: menu('especies')}"></nav>
+  <main class="principal">
+    <h1>Especies y razas</h1>
+    <p class="sub">Catálogo que se usa al registrar mascotas (RF-06). Lo desactivado deja de aparecer en los formularios, pero las mascotas ya registradas lo conservan.</p>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <form class="filtros tarjeta" th:action="@{/especies}" method="post">
+      <div class="campo">
+        <label for="nueva-especie">Nueva especie</label>
+        <input type="text" id="nueva-especie" name="nombre" maxlength="40" required placeholder="Ej.: Ave">
+      </div>
+      <button type="submit" class="btn btn-principal">Agregar especie</button>
+    </form>
+
+    <section class="tarjeta" th:each="e : ${especies}" th:classappend="${!e.activo} ? 'inactivo'">
+      <div class="titulo-acciones" style="align-items:center">
+        <h2 style="margin:0">
+          <span th:text="${e.nombre}">Perro</span>
+          <span th:class="${e.activo} ? 'activo-si' : 'activo-no'" style="font-size:.85rem" th:text="${e.activo} ? '· Activa' : '· Inactiva'">Activa</span>
+        </h2>
+        <form th:action="@{/especies/{id}/estado(id=${e.id})}" method="post" style="margin:0">
+          <input type="hidden" name="activo" th:value="${!e.activo}">
+          <button type="submit" class="btn btn-secundario btn-chico" th:text="${e.activo} ? 'Desactivar especie' : 'Activar especie'">Desactivar</button>
+        </form>
+      </div>
+      <div class="tabla-envoltura" style="margin-top:.75rem">
+        <table>
+          <thead><tr><th>Raza</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr></thead>
+          <tbody>
+            <tr th:each="r : ${razas}" th:if="${r.especie.id == e.id}" th:classappend="${!r.activo} ? 'inactivo'">
+              <td th:text="${r.nombre}">Raza</td>
+              <td><span th:class="${r.activo} ? 'activo-si' : 'activo-no'" th:text="${r.activo} ? 'Activa' : 'Inactiva'">Activa</span></td>
+              <td>
+                <form th:action="@{/especies/razas/{id}/estado(id=${r.id})}" method="post" style="margin:0">
+                  <input type="hidden" name="activo" th:value="${!r.activo}">
+                  <button type="submit" class="btn btn-secundario btn-chico" th:text="${r.activo} ? 'Desactivar' : 'Activar'">Desactivar</button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <form class="en-linea" style="margin-top:.75rem" th:action="@{/especies/{id}/razas(id=${e.id})}" method="post">
+        <label class="sr-only" th:for="|raza-${e.id}|">Nueva raza</label>
+        <input type="text" th:id="|raza-${e.id}|" name="nombre" maxlength="60" required th:placeholder="|Nueva raza de ${e.nombre}|">
+        <button type="submit" class="btn btn-secundario btn-chico">Agregar raza</button>
+      </form>
+    </section>
+  </main>
+</div>
+</body>
+</html>

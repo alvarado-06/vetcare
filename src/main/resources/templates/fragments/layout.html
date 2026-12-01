@@ -51,6 +51,7 @@
   <th:block sec:authorize="hasRole('ADMINISTRADOR')">
     <div class="grupo">Administración</div>
     <a th:href="@{/usuarios}" th:classappend="${activo == 'usuarios'} ? 'activo'" th:attr="aria-current=${activo == 'usuarios'} ? 'page'">Usuarios</a>
+    <a th:href="@{/especies}" th:classappend="${activo == 'especies'} ? 'activo'" th:attr="aria-current=${activo == 'especies'} ? 'page'">Especies y razas</a>
     <a th:href="@{/sistema/estado-bd}" th:classappend="${activo == 'sistema'} ? 'activo'" th:attr="aria-current=${activo == 'sistema'} ? 'page'">Estado de la base de datos</a>
   </th:block>
 </nav>

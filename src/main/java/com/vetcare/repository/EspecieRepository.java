@@ -7,4 +7,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface EspecieRepository extends JpaRepository<Especie, Short> {
 
     List<Especie> findAllByOrderByNombre();
+
+    boolean existsByNombreIgnoreCase(String nombre);
 }
