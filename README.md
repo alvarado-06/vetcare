@@ -3,7 +3,7 @@
 Sistema web de gestión de citas y expedientes clínicos para la **Clínica Veterinaria Huellitas** (caso simulado).
 Proyecto final del curso ISB-32 Programación Avanzada, UISIL.
 
-**Estado: Proyecto 2 · Avance 2** — base de datos, interfaz navegable y conexión con MySQL.
+**Estado: Proyecto 3 · versión 1.0.0** — sistema completo: agenda con todo el ciclo de vida de la cita, expedientes clínicos y administración.
 
 | Componente | Tecnología |
 |---|---|
@@ -64,7 +64,7 @@ Datos ficticios. La contraseña de todos es `VetCare2026`.
 .\mvnw.cmd test
 ```
 
-Son 15 pruebas: las reglas para agendar citas (RN-01 a RN-05) y los permisos por rol. Usan H2 en memoria, así que no necesitan MySQL.
+Son 38 pruebas: reglas para agendar (RN-01 a RN-05), todas las transiciones de la cita (Tabla 8), reglas de usuarios (RN-15), permisos por rol y dos pruebas de integración del ciclo completo. Usan H2 en memoria, así que no necesitan MySQL.
 
 ## Estructura
 
@@ -85,8 +85,18 @@ src/main/resources/  application.properties · templates/ · static/
 src/test/java/       pruebas automatizadas
 ```
 
-## Alcance de este avance
+## Funcionalidades
 
-Funciona: inicio y cierre de sesión con tres roles, panel de indicadores, agenda con filtros, agendar citas con las reglas RN-01 a RN-05, propietarios (registrar, editar y desactivar), consulta de mascotas e historial clínico, bitácora de cada cita, servicios, usuarios, páginas de error 403, 404 y 500, y la pantalla de estado de la base de datos.
+| Módulo | Qué permite | Roles |
+|---|---|---|
+| Inicio de sesión | Ingresar y cerrar sesión; sesión de 30 minutos | Todos |
+| Panel principal | Indicadores del día y del mes, servicios más solicitados | Todos (según el rol) |
+| Agenda de citas | Agendar, confirmar, reprogramar (máx. 2), cancelar con motivo, registrar inasistencia, con bitácora de cada cambio | Administrador, Recepcionista |
+| Atención | Iniciar la consulta y registrar diagnóstico, tratamiento, peso y temperatura | Veterinario asignado |
+| Propietarios y mascotas | Registrar, consultar, editar, activar y desactivar; expediente con historial clínico | Administrador, Recepcionista (Veterinario consulta) |
+| Servicios | Catálogo con duración y precio; registrar, editar y desactivar | Administrador (los demás consultan) |
+| Especies y razas | Catálogo para registrar mascotas | Administrador |
+| Usuarios | Crear, editar, activar y desactivar; perfil de veterinario | Administrador |
+| Estado de la base de datos | Comprobar la conexión con MySQL | Administrador |
 
-Pendiente para el Proyecto 3: confirmar, reprogramar y cancelar citas, registrar inasistencias, iniciar y registrar la atención, y el registro y la edición de mascotas, servicios y usuarios.
+Los registros con historial no se borran: se desactivan (RN-11). Las atenciones y la bitácora tampoco se pueden borrar desde la base de datos (disparadores).
